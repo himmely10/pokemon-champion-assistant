@@ -12,10 +12,8 @@ exports.checkItem = checkItem;
 exports.checkRawStatChanges = checkRawStatChanges;
 exports.checkIntimidate = checkIntimidate;
 exports.checkDownload = checkDownload;
-exports.checkIntrepidSword = checkIntrepidSword;
-exports.checkDauntlessShield = checkDauntlessShield;
 exports.checkWindRider = checkWindRider;
-exports.checkEmbody = checkEmbody;
+exports.checkEntryBoostAbilities = checkEntryBoostAbilities;
 exports.checkInfiltrator = checkInfiltrator;
 exports.checkSeedBoost = checkSeedBoost;
 exports.checkMultihitBoost = checkMultihitBoost;
@@ -255,37 +253,32 @@ function checkDownload(source, target, wonderRoomActive) {
         }
     }
 }
-function checkIntrepidSword(source, gen) {
-    if (source.hasAbility('Intrepid Sword') && (gen.num === 8 || source.abilityOn)) {
-        source.boosts.atk = Math.min(6, source.boosts.atk + 1);
-    }
-}
-function checkDauntlessShield(source, gen) {
-    if (source.hasAbility('Dauntless Shield') && (gen.num === 8 || source.abilityOn)) {
-        source.boosts.def = Math.min(6, source.boosts.def + 1);
-    }
-}
 function checkWindRider(source, attackingSide) {
     if (source.hasAbility('Wind Rider') && attackingSide.isTailwind) {
         source.boosts.atk = Math.min(6, source.boosts.atk + 1);
     }
 }
-function checkEmbody(source, gen) {
-    if (gen.num < 9)
-        return;
-    switch (source.ability) {
-        case 'Embody Aspect (Cornerstone)':
-            source.boosts.def = Math.min(6, source.boosts.def + 1);
-            break;
-        case 'Embody Aspect (Hearthflame)':
-            source.boosts.atk = Math.min(6, source.boosts.atk + 1);
-            break;
-        case 'Embody Aspect (Teal)':
-            source.boosts.spe = Math.min(6, source.boosts.spe + 1);
-            break;
-        case 'Embody Aspect (Wellspring)':
-            source.boosts.spd = Math.min(6, source.boosts.spd + 1);
-            break;
+function checkEntryBoostAbilities(source, gen) {
+    if (source.hasAbility('Intrepid Sword') && (gen.num === 8 || source.abilityOn)) {
+        source.boosts.atk = Math.min(6, source.boosts.atk + 1);
+    }
+    else if (source.hasAbility('Dauntless Shield') && (gen.num === 8 || source.abilityOn)) {
+        source.boosts.def = Math.min(6, source.boosts.def + 1);
+    }
+    else if (source.hasAbility('Embody Aspect (Teal)') && source.named('Ogerpon-Teal-Tera')) {
+        source.boosts.spe = Math.min(6, source.boosts.spe + 1);
+    }
+    else if (source.hasAbility('Embody Aspect (Hearthflame)') && source.named('Ogerpon-Hearthflame-Tera')) {
+        source.boosts.atk = Math.min(6, source.boosts.atk + 1);
+    }
+    else if (source.hasAbility('Embody Aspect (Wellspring)') && source.named('Ogerpon-Wellspring-Tera')) {
+        source.boosts.spd = Math.min(6, source.boosts.spd + 1);
+    }
+    else if (source.hasAbility('Embody Aspect (Cornerstone)') && source.named('Ogerpon-Cornerstone-Tera')) {
+        source.boosts.def = Math.min(6, source.boosts.def + 1);
+    }
+    else if (source.hasAbility('Special Order')) {
+        source.boosts.spa = Math.min(6, source.boosts.spa + 1);
     }
 }
 function checkInfiltrator(pokemon, affectedSide) {
@@ -621,14 +614,12 @@ function getStatDescriptionText(gen, pokemon, stat, powerTrickActive, wonderRoom
     //  decoding what checkRawStatChanges does
     const nature = gen.natures.get((0, util_1.toID)(pokemon.nature));
     let desc = pokemon.evs[stat] +
-        (stat === 'hp' || nature.plus === nature.minus ? ''
-            : nature.plus === stat ? '+'
-                : nature.minus === stat ? '-'
-                    : '') + ' ' +
-        stats_1.Stats.displayStat(initialStat);
-    if (stat !== initialStat) {
-        desc = desc + ' (' + stats_1.Stats.displayStat(stat) + ')';
-    }
+        (stat === 'hp' || nature.plus === nature.minus ? ' '
+            : nature.plus === stat ? '+ '
+                : nature.minus === stat ? '- '
+                    : ' ') + stats_1.Stats.displayStat(initialStat);
+    if (stat !== initialStat)
+        desc += ' (' + stats_1.Stats.displayStat(stat) + ')';
     const iv = pokemon.ivs[stat];
     if (iv !== 31)
         desc += ` ${iv} IVs`;

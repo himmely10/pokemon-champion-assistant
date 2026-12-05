@@ -1,0 +1,77 @@
+{
+  "aliases": [
+    "沙漠蜻蜓"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 520,
+  "base_stats": {
+    "attack": 100,
+    "defense": 80,
+    "hp": 80,
+    "special_attack": 80,
+    "special_defense": 80,
+    "speed": 100
+  },
+  "data_ready": true,
+  "dex_number": 330,
+  "directory": "沙漠蜻蜓",
+  "form_name": null,
+  "images": {
+    "normal": {
+      "bytes": 17345,
+      "download_url": "https://archives.bulbagarden.net/media/upload/a/ad/Menu_Champs_0330.png",
+      "file": "沙漠蜻蜓.png",
+      "height": 128,
+      "sha256": "3813bedf37b1ac7f9378075a157b2479f810f503a4327d4910a086b47ee60319",
+      "source_filename": "Champions_0330_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/f/fb/Champions_0330_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 17611,
+      "download_url": "https://archives.bulbagarden.net/media/upload/1/19/Menu_Champs_0330_shiny.png",
+      "file": "沙漠蜻蜓_闪光.png",
+      "height": 128,
+      "sha256": "b6907cadab768d37bea980c6d3b534aeb651b9207b1fb1b312ed986008ca8810",
+      "source_filename": "Champions_0330_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/3/33/Champions_0330_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": null,
+  "name": "沙漠蜻蜓",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 330,
+  "opgg_key": "flygon",
+  "recognition_ready": true,
+  "record_id": "opgg:flygon",
+  "schema_version": 2,
+  "source_base_key": null,
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "flygon",
+  "species_name": "沙漠蜻蜓",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/flygon"
+  },
+  "type_names": [
+    "地面",
+    "龙"
+  ],
+  "types": [
+    "ground",
+    "dragon"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/flygon"
+  }
+}

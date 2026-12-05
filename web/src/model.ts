@@ -132,7 +132,7 @@ export type AppSettings = {
 }
 
 export type Bootstrap = {
-  app: { name: string; version: string; dataset_id: string; pokemon_forms: number; api: string }
+  app: { name: string; version: string; dataset_id: string; pokemon_forms: number; source_regulations: string[]; api: string }
   settings: AppSettings
   teams: Team[]
   featured: Pokemon[]

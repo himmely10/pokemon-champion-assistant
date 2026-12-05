@@ -8,11 +8,12 @@ from PySide6.QtCore import QUrl
 from PySide6.QtGui import QColor, QDesktopServices, QIcon
 from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineSettings
 from PySide6.QtWebEngineWidgets import QWebEngineView
-from PySide6.QtWidgets import QMainWindow
+from PySide6.QtWidgets import QApplication, QMainWindow
 
 from ..paths import app_paths
 from ..version import __version__
 from ..webapp import DEFAULT_PORT, WebServices, create_server, is_champion_lab_running
+from .update_dialog import UpdateController, UpdateDialog
 
 
 class EmbeddedWebHost:
@@ -72,6 +73,10 @@ class EmbeddedWebHost:
     @property
     def url(self):
         return f"http://127.0.0.1:{self.port}"
+
+    @property
+    def owned_services(self):
+        return self._server.services if self._server else None
 
     def stop(self):
         server, thread = self._server, self._thread
@@ -134,7 +139,25 @@ class WebDesktopWindow(QMainWindow):
         self.setCentralWidget(self.web_view)
         self.web_view.setUrl(QUrl(url))
 
+        self.updater = None
+        self.update_dialog = None
+        services = self.host.owned_services
+        if services is not None:
+            self.updater = UpdateController(services.snapshots.root, services.settings_path, self)
+            self.menuBar().addAction("资料更新").triggered.connect(self.open_updates)
+            QApplication.instance().aboutToQuit.connect(self.updater.stop)
+            self.updater.start()
+
+    def open_updates(self):
+        if self.update_dialog is None:
+            self.update_dialog = UpdateDialog(self.updater, self, restart_required=True)
+        self.update_dialog.show()
+        self.update_dialog.raise_()
+        self.update_dialog.activateWindow()
+
     def closeEvent(self, event):
+        if self.updater is not None:
+            self.updater.stop()
         self.web_view.stop()
         self.host.stop()
         event.accept()

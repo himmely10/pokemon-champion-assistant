@@ -1,0 +1,77 @@
+{
+  "aliases": [
+    "勾帕路翁"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 580,
+  "base_stats": {
+    "attack": 90,
+    "defense": 129,
+    "hp": 91,
+    "special_attack": 90,
+    "special_defense": 72,
+    "speed": 108
+  },
+  "data_ready": true,
+  "dex_number": 638,
+  "directory": "勾帕路翁",
+  "form_name": null,
+  "images": {
+    "normal": {
+      "bytes": 12367,
+      "download_url": "https://archives.bulbagarden.net/media/upload/9/94/Menu_Champs_0638.png",
+      "file": "勾帕路翁.png",
+      "height": 128,
+      "sha256": "cb6a252f587c79dae7143487932ed6c0152d355fd49a40e48aab60ce28f8adf5",
+      "source_filename": "Champions_0638_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/2/26/Champions_0638_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 12245,
+      "download_url": "https://archives.bulbagarden.net/media/upload/1/1a/Menu_Champs_0638_shiny.png",
+      "file": "勾帕路翁_闪光.png",
+      "height": 128,
+      "sha256": "8f43284a985fe97cb610210bb0687bc7cb0fa4e15c7a0df80f865f1520075cbb",
+      "source_filename": "Champions_0638_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/5/53/Champions_0638_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": null,
+  "name": "勾帕路翁",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 638,
+  "opgg_key": "cobalion",
+  "recognition_ready": true,
+  "record_id": "opgg:cobalion",
+  "schema_version": 2,
+  "source_base_key": null,
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "cobalion",
+  "species_name": "勾帕路翁",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/cobalion"
+  },
+  "type_names": [
+    "钢",
+    "格斗"
+  ],
+  "types": [
+    "steel",
+    "fighting"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/cobalion"
+  }
+}

@@ -16,12 +16,17 @@ from .paths import app_paths, node_executable
 ROOT = app_paths().resources
 ENGINE = ROOT/'damage_engine'
 STAT_IDS = dict(zip(STATS, ('hp', 'atk', 'def', 'spa', 'spd', 'spe')))
-RULE_VERSION = 'champions-e7fd7e5-single-target-v1'
+RULE_VERSION = 'champions-e47f474-md-v1'
 
 # OP.GG and the calculation engine use different slugs for several regional,
 # cosmetic and battle forms.  Keep this translation explicit and audit it in
 # tests so a recognizable catalog entry never degrades into a generic failure.
 SPECIES_ALIASES = {
+    'greninja-battle-bond': 'greninja-bond',
+    'tatsugiri-curly': 'tatsugiri',
+    'mega-tatsugiri-curly': 'tatsugiri-curly-mega',
+    'mega-tatsugiri-droopy': 'tatsugiri-droopy-mega',
+    'mega-tatsugiri-stretchy': 'tatsugiri-stretchy-mega',
     'raichu-alolan': 'raichu-alola',
     'ninetales-alolan': 'ninetales-alola',
     'slowbro-galarian': 'slowbro-galar',

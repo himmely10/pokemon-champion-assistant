@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { CheckCircle2, Database, Eye, HardDrive, MonitorCog, ShieldCheck, Sparkles } from 'lucide-react'
 import { api } from '../api'
-import type { AppSettings } from '../model'
+import type { AppSettings, Bootstrap } from '../model'
 
 export function SettingsPage({ settings, app, dark, onThemeToggle, reducedMotion, onReducedMotion, onSettings }: {
   settings: AppSettings
-  app: { version: string; dataset_id: string; pokemon_forms: number }
+  app: Bootstrap['app']
   dark: boolean
   onThemeToggle: () => void
   reducedMotion: boolean
@@ -85,8 +85,18 @@ function CaptureSettings({ settings, onSettings }: { settings: AppSettings; onSe
   return <><SectionHeader kicker="OBS WEBSOCKET" title="采集与 OBS" copy="连接纯游戏画面来源，用于按需截取一帧。验证成功后，密码会由 Windows 当前用户加密保存。" /><div className={`setting-status ${status.includes('失败') ? 'error' : ''}`}><CheckCircle2 size={20} /><div><strong>{busy ? '正在处理…' : status}</strong><span>{source || '尚未选择采集来源'}</span></div></div><div className="settings-form"><label><span>主机地址</span><input value={host} onChange={event => setHost(event.target.value)} /></label><label><span>端口</span><input value={port} inputMode="numeric" onChange={event => setPort(event.target.value)} /></label><label className="full"><span>密码</span><input value={password} onChange={event => setPassword(event.target.value)} type="password" placeholder={settings.password_saved ? '已安全保存；留空则继续使用' : settings.password_in_memory ? '密码已在本次运行中加载' : '输入 OBS WebSocket 密码'} /><small>{settings.password_saved ? '密码已使用 Windows 当前用户凭据加密保存，不会返回给网页。' : '连接验证成功后安全保存；留空不会覆盖已有密码。'}</small></label><label className="full"><span>采集来源</span><select value={source} onChange={event => setSource(event.target.value)}><option value="">请选择来源</option>{(sources.length ? sources : source ? [{ name: source, kind: '已保存' }] : []).map(item => <option key={item.name} value={item.name}>{item.kind} · {item.name}</option>)}</select></label></div><div className="settings-actions"><button className="button primary" type="button" disabled={busy} onClick={() => void connect()}>连接并保存</button><button className="button quiet" type="button" disabled={busy || !source} onClick={() => void test()}>测试截图与识别</button>{settings.password_saved && <button className="button quiet" type="button" disabled={busy} onClick={() => void forgetPassword()}>清除已保存密码</button>}</div></>
 }
 
-function DataSettings({ app }: { app: { dataset_id: string; pokemon_forms: number } }) {
-  return <><SectionHeader kicker="LOCAL SNAPSHOT" title="资料状态" copy="网页与桌面程序读取相同的不可变资料快照。" /><div className="version-card"><div><span>当前资料版本</span><strong>{app.dataset_id}</strong><small>{app.pokemon_forms} 个可检索形态 · 本地完整性校验通过后才会启动</small></div><span className="complete-pill"><CheckCircle2 size={15} />已加载</span></div><p className="source-notice">资料更新仍由现有的桌面更新流程完成；刷新网页即可读取下次启动时选定的新快照。</p></>
+function DataSettings({ app }: { app: Bootstrap['app'] }) {
+  return <>
+    <SectionHeader kicker="LOCAL SNAPSHOT" title="资料状态" copy="网页与桌面程序读取相同的不可变资料快照。" />
+    <div className="version-card">
+      <div>
+        <span>当前资料版本</span><strong>{app.dataset_id}</strong>
+        <small>{app.pokemon_forms} 个形态{app.source_regulations?.length ? ' · 资料涵盖规则 ' + app.source_regulations.join('、') : ''}</small>
+      </div>
+      <span className="complete-pill"><CheckCircle2 size={15} />已加载</span>
+    </div>
+    <p className="source-notice">在桌面窗口顶部选择“资料更新”可导入 ZIP。完成后重新启动工作台以加载新资料。独立网页版需重新启动本地网页服务。</p>
+  </>
 }
 
 function AppearanceSettings({ dark, onThemeToggle, reducedMotion, onReducedMotion }: { dark: boolean; onThemeToggle: () => void; reducedMotion: boolean; onReducedMotion: () => void }) {

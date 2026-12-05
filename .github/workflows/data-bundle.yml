@@ -45,8 +45,8 @@ jobs:
           path: |
             artifacts/maintainer
             artifacts/data-dist
-          key: reference-data-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: reference-data-v1-
+          key: reference-data-${{ hashFiles('pokemon/current.json', 'pokemon/_usage/current.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: reference-data-${{ hashFiles('pokemon/current.json', 'pokemon/_usage/current.json') }}-
       - name: Initialize isolated maintainer input
         shell: python
         run: |
@@ -55,8 +55,8 @@ jobs:
           target = Path('artifacts/maintainer/pokemon')
           if not target.exists():
               shutil.copytree('pokemon', target)
-      - name: Verify package contracts
-        run: python -m pytest tests/test_data_bundle.py -q
+      - name: Verify source adapters and package contracts
+        run: python -m pytest tests/test_data_updates.py tests/test_data_bundle.py -q
       - name: Refresh public sources
         if: github.event_name == 'schedule' || inputs.refresh
         shell: python
@@ -107,6 +107,6 @@ jobs:
           path: |
             artifacts/maintainer
             artifacts/data-dist
-          key: reference-data-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: reference-data-${{ hashFiles('pokemon/current.json', 'pokemon/_usage/current.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
       # No remote stable-channel mutation: upload the ZIP to the chosen host,
       # verify its public download hash, then publish channel.json as the last step.

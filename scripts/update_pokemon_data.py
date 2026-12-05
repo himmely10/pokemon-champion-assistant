@@ -18,7 +18,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="自动检查和同步 Champions 物种、属性、种族值、招式及图标；默认面向双打，不导入单打统计。")
     parser.add_argument("operation", choices=["check", "sync", "validate", "rollback"])
     parser.add_argument("--data-dir", type=Path, default=ROOT / "pokemon", help="现有资料根目录")
-    parser.add_argument("--source-dir", type=Path, help="使用含 pokedex.html 和 wiki-roster.html 的离线快照，报告明确标记离线")
+    parser.add_argument("--source-dir", type=Path, help="使用含 pokedex.html、wiki-roster.html 的离线快照；新版图鉴还需 moves.html")
     parser.add_argument("--refresh-images", action="store_true", help="sync 时重新验证图片 URL，否则复用已校验图片")
     parser.add_argument("--to", dest="target", help="rollback 目标包 ID；省略则回到上次发布版本")
     parser.add_argument("--bundle", type=Path, help="validate 指定版本目录；省略则校验当前有效目录")

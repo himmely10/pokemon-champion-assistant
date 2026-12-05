@@ -4,9 +4,11 @@
 
 普通用户通过软件更新中心导入维护者提供的 ZIP，或在配置了真实 HTTPS 渠道后检查下载。一次分析固定静态资料、采用率和规则的组合；新包完成校验后在下次分析使用，已有弹窗继续使用旧快照。软件关闭后不执行检查，也不创建 Codex 自动化。
 
-下文的联网采集命令是维护者入口，继续保留。发行给用户前执行：
+维护者在项目根目录依次更新图鉴和双打采用率，再构建桌面更新中心可导入的 ZIP。每条命令完成后检查结果，采用率命令会单独报告赛季与失败数。
 
 ```powershell
+.\.venv-ui\Scripts\python.exe -X utf8 scripts/update_pokemon_data.py sync
+.\.venv-ui\Scripts\python.exe -X utf8 scripts/update_usage_data.py
 .\.venv-ui\Scripts\python.exe -X utf8 scripts/build_data_bundle.py --data-dir pokemon --output-dir artifacts/data-dist
 ```
 
@@ -57,12 +59,15 @@
 
 ## 本次同步内容与来源
 
-2026-09-11 起，同步同时保存 OP.GG 的招式定义到资料包 `moves.json`，包含属性、分类、威力、命中率、PP、先制度、目标与说明。招式独立变化会触发新版本，来源招式清单意外丢失时保留旧包。首轮导入 920 条定义；界面再按该宝可梦的招式池、禁用列表和来源可用性筛选。它们不是双打使用率统计。旧包中的已校验 OP.GG 原始页面仍可供界面离线解析。
+M-D 的图鉴页面用数字索引表示宝可梦的招式池。脚本用同一响应中的招式键表还原索引，再用独立招式页的定义校验每个引用。保存离线页面时，将招式页命名为 `moves.html`，与 `pokedex.html` 和 `wiki-roster.html` 放在一起。含内嵌招式清单的历史快照仍可直接使用。[OP.GG 招式图鉴](https://op.gg/zh-cn/pokemon-champions/moves)
+
+资料包中的 `moves.json` 保存属性、分类、威力、命中率、PP、先制度、目标与说明。招式独立变化会触发新版本。定义丢失、招式索引越界或引用缺失时，脚本停止发布并保留旧包。
 
 维护者采集的组件需要构建成资料包并通过软件更新服务导入；下次分析使用新版，已打开的资料台及其识别器继续使用原来的同一组合版本。
 
 - 从 [OP.GG 完整图鉴](https://op.gg/zh-cn/pokemon-champions/pokedex)的公开内嵌数据读取身份、简体别名、六项种族值、属性及 Mega 关系，保存原始页面。不是只抓排行榜或首屏十条。
 - 从 [52Poké Champions 名单](https://wiki.52poke.com/zh-hans/宝可梦列表（Champions）)取得普通／闪光图标。主列表落后时，使用公开 [MediaWiki 文件元数据查询](https://www.mediawiki.org/wiki/API:Imageinfo)，核验已知命名规则对应的文件是否已上传，再下载返回的真实 URL。未知形态代码不猜测。
+- 若 52Poké 图片服务器返回 HTTP 403，同步器可按原文件的 SHA-1 核对公开图库副本，并校验下载的 PNG。图标记录保留原始 URL、实际下载 URL 和本地 SHA-256。重复同步会复用已校验的本地图标。[Bulbagarden 图库](https://archives.bulbagarden.net/wiki/Category:Champions_menu_sprites)
 - 本包面向双打项目，但静态种族值不区分单／双打。**没有导入对战使用率、培养配置或伤害公式**，不把来源规则标签 M-A/M-B/M-C 当作赛季或当前合法性证明。取消原采集器固定 M-5 的限制，当前静态包 `reference_season` 为 null。
 - 保留既有主名称和 `source_slug`，通过 `config/source_aliases.json` 映射来源别名与特殊形态。相同种族值不代表可以合并战斗形态；来悲粗茶、彩粉蝶的识别输出规则继续使用独立外观合并表。
 

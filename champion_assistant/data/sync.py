@@ -3,10 +3,14 @@ from __future__ import annotations
 
 import uuid
 from pathlib import Path
+from urllib.parse import urlparse
+
+import requests
 
 from .catalog import build_catalog, compare
 from .moves import parse_moves
-from .sources import HttpCache, OPGG_URL, WIKI_URL, discover_file_images, parse_opgg, parse_wiki, verify_sprite
+from .sources import (HttpCache, MOVES_URL, OPGG_URL, WIKI_URL, archive_candidates, archive_sprite,
+                      discover_file_images, parse_opgg, parse_wiki, verify_sprite)
 from .storage import (atomic_bytes, confined, digest, discard_stage, export_compatibility_index, json_bytes,
                       make_bundle, now, publish, read_json, resolve_dataset, save_json,
                       validate_bundle, validate_index)
@@ -48,6 +52,7 @@ def inputs(root, client, source_dir=None, minimum=200, aliases=None):
 
 def materialize_images(records, previous_root, work, client, refresh=False):
     reused, downloaded = 0, 0
+    alternate_images = None
     for record in records:
         desired = record.get("_desired_images", {})
         assets = {}
@@ -55,15 +60,32 @@ def materialize_images(records, previous_root, work, client, refresh=False):
             old = record["images"].get(variant)
             intent = desired.get(variant) or old
             content = None
+            download_url = None
             if old and not refresh and old["source_url"] == intent["source_url"]:
                 old_path = confined(previous_root, f"{record['directory']}/{old['file']}")
                 if old_path.exists():
                     content = old_path.read_bytes()
                     if digest(content) != old["sha256"]:
                         raise ValueError(f"旧图标损坏：{record['name']}/{variant}")
+                    download_url = old.get("download_url")
                     reused += 1
             if content is None:
-                content = client.get(intent["source_url"], immutable=not refresh, png=True)
+                url = intent["source_url"]
+                if alternate_images is None or url not in alternate_images:
+                    try:
+                        content = client.get(url, immutable=not refresh, png=True)
+                    except requests.HTTPError as exc:
+                        if (exc.response is None or exc.response.status_code != 403 or alternate_images is not None
+                                or urlparse(url).hostname != "media.52poke.com"):
+                            raise
+                        needed = [a for r in records for variant_key, a in
+                                  {**r["images"], **r.get("_desired_images", {})}.items()
+                                  if refresh or r["images"].get(variant_key, {}).get("source_url") != a["source_url"]]
+                        alternate_images = archive_candidates(needed, client)
+                        if url not in alternate_images:
+                            raise
+                if content is None:
+                    content, download_url = archive_sprite(alternate_images[url], client, refresh)
                 downloaded += 1
                 if downloaded % 20 == 0:
                     print(f"已取得 {downloaded} 张增量图标……", flush=True)
@@ -74,6 +96,8 @@ def materialize_images(records, previous_root, work, client, refresh=False):
             assets[variant] = {"file": filename, "source_url": intent["source_url"],
                                "source_filename": intent["source_filename"], "sha256": digest(content),
                                "width": 128, "height": 128, "bytes": len(content)}
+            if download_url:
+                assets[variant]["download_url"] = download_url
         record["images"] = assets
         record["recognition_ready"] = set(assets) == {"normal", "shiny"}
     return {"local_images_reused": reused, "image_fetches": downloaded}
@@ -93,10 +117,30 @@ def run_update(root, operation, source_dir=None, refresh_images=False, minimum=2
     current, previous, previous_source, records, source_records, aliases, report, opgg, wiki, file_info = inputs(
         root, client, source_dir, minimum)
     report["operation"] = operation
-    moves = parse_moves(opgg)
+    sidecar = Path(source_dir) / "moves.html" if source_dir else None
+    moves = parse_moves(opgg, missing_sidecar=sidecar is not None and not sidecar.is_file())
+    moves_page = None
+    if not moves:
+        if sidecar is not None:
+            if sidecar.is_file():
+                moves_page = sidecar.read_bytes()
+        else:
+            moves_page = client.get(MOVES_URL)
+        if moves_page is not None:
+            report["source_urls"].append(MOVES_URL)
+            moves = parse_moves(moves_page)
     previous_moves = read_json(current / "moves.json") if (current / "moves.json").exists() else {}
-    if previous_moves and not moves:
+    if not moves and (previous_moves or moves_page is not None or not source_dir):
         raise ValueError("来源招式清单丢失，已保留旧资料包；请检查来源解析结构。")
+    if previous_moves and len(previous_moves.keys() - moves.keys()) > .1 * len(previous_moves):
+        raise ValueError("来源招式清单减少超过 10%，请核验完整性。")
+    if moves:
+        for row in source_records:
+            if not row.get("moves") or not isinstance(row.get("bannedMoves"), list):
+                raise ValueError(f"来源招式池不完整：{row['key']}")
+            unknown = set(row["moves"] + row["bannedMoves"]) - moves.keys()
+            if unknown:
+                raise ValueError(f"招式池引用未收录的招式：{row['key']}/{sorted(unknown)}")
     report["move_count"] = len(moves)
     report["moves_changed"] = digest(json_bytes(previous_moves)) != digest(json_bytes(moves))
     if operation == "sync" and report["large_removal"]:
@@ -116,7 +160,11 @@ def run_update(root, operation, source_dir=None, refresh_images=False, minimum=2
     if operation == "sync":
         work = confined(root, f"_staging/assets-{uuid.uuid4().hex}")
         work.mkdir(parents=True)
-        report["downloads"] = materialize_images(records, current, work, client, refresh_images)
+        try:
+            report["downloads"] = materialize_images(records, current, work, client, refresh_images)
+        except (Exception, KeyboardInterrupt):
+            discard_stage(root, work)
+            raise
         details = {k: report[k] for k in ("unmapped", "conflicts")}
         report.update(compare(previous, records, previous_source, source_records, details))
     changed = bool(report["added"] or report["changed"] or report["removed_candidate"] or source_changed
@@ -148,6 +196,8 @@ def run_update(root, operation, source_dir=None, refresh_images=False, minimum=2
     extra = {"source_catalog.json": json_bytes(source_records), "source_aliases.json": json_bytes(aliases), "moves.json": json_bytes(moves),
              "_sources/opgg.html": opgg, "_sources/wiki-roster.html": wiki,
              "_sources/wiki-file-info.json": json_bytes(file_info)}
+    if moves_page is not None:
+        extra["_sources/moves.html"] = moves_page
     target = make_bundle(root, index, work, identity_policy, extra)
     discard_stage(root, work)
     # First migration snapshots the old flat catalog before changing the root index export.

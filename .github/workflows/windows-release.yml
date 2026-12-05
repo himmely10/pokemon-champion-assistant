@@ -162,7 +162,10 @@ jobs:
                       if response.status != 200 or not response.read(1):
                           raise ValueError('Frozen SPA asset could not be served: ' + asset)
               app = payload['app']
-              if app['version'] != __version__ or app['api'] != 'local' or app['pokemon_forms'] != 398:
+              built = json.loads((root / 'artifacts/data-dist/latest-build.json').read_text(encoding='utf-8'))
+              if (app['version'] != __version__ or app['api'] != 'local'
+                      or app['dataset_id'] != built['catalog_id']
+                      or app['pokemon_forms'] != built['catalog']['forms']):
                   raise ValueError('Frozen web bootstrap output is incomplete')
               duplicate = subprocess.run([str(exe), '--port', '32146', '--no-browser'],
                   cwd=windows, env=env, timeout=15)

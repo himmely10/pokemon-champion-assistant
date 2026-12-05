@@ -1,0 +1,75 @@
+{
+  "aliases": [
+    "几何雪花"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 515,
+  "base_stats": {
+    "attack": 50,
+    "defense": 50,
+    "hp": 80,
+    "special_attack": 95,
+    "special_defense": 135,
+    "speed": 105
+  },
+  "data_ready": true,
+  "dex_number": 615,
+  "directory": "几何雪花",
+  "form_name": null,
+  "images": {
+    "normal": {
+      "bytes": 16718,
+      "download_url": "https://archives.bulbagarden.net/media/upload/c/c4/Menu_Champs_0615.png",
+      "file": "几何雪花.png",
+      "height": 128,
+      "sha256": "d0e60062a0ed3f8b55ed332ffa3388ca414bd4b6319740fb9e74a120668998a5",
+      "source_filename": "Champions_0615_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/8/8f/Champions_0615_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 16762,
+      "download_url": "https://archives.bulbagarden.net/media/upload/3/3b/Menu_Champs_0615_shiny.png",
+      "file": "几何雪花_闪光.png",
+      "height": 128,
+      "sha256": "b6b629f69ced21bc0eb6944bd3d815e61b013b98022892e0f1a62fbd8a037956",
+      "source_filename": "Champions_0615_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/f/f1/Champions_0615_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": null,
+  "name": "几何雪花",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 615,
+  "opgg_key": "cryogonal",
+  "recognition_ready": true,
+  "record_id": "opgg:cryogonal",
+  "schema_version": 2,
+  "source_base_key": null,
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "cryogonal",
+  "species_name": "几何雪花",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/cryogonal"
+  },
+  "type_names": [
+    "冰"
+  ],
+  "types": [
+    "ice"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/cryogonal"
+  }
+}

@@ -1,6 +1,6 @@
-# Champions 伤害规则记录 · 2026-09-11
+# Champions 伤害规则记录 · 2026-12-06
 
-规则 ID：`champions-e7fd7e5-single-target-v1`。引擎固定于 [Smogon 源码提交](https://github.com/smogon/damage-calc/tree/e7fd7e59f3eef7ea42fba3c8b83261cb4a14109d/calc/src)，能力值与随机机制另参考 [Champions Battle Mechanics Research](https://www.smogon.com/forums/threads/champions-battle-mechanics-research.3780372/)。公开研究记录早期 85% 随机档缺失、2026-04-23 更新恢复；本版采用恢复后的 85–100 共 16 档，不沿用早期 15 档。
+规则 ID：`champions-e47f474-md-v1`。引擎固定于 [Smogon 源码提交](https://github.com/smogon/damage-calc/tree/e47f4745ce51d1c562af977101a4841cdecf9479/calc/src)，能力值与随机机制另参考 [Champions Battle Mechanics Research](https://www.smogon.com/forums/threads/champions-battle-mechanics-research.3780372/)。公开研究记录早期 85% 随机档缺失、2026-04-23 更新恢复；本版采用恢复后的 85–100 共 16 档，不沿用早期 15 档。
 
 ## 能力值与输入
 

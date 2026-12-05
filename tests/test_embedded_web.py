@@ -104,7 +104,7 @@ def test_default_zero_port_gives_each_desktop_window_its_own_host(tmp_path):
         second.stop()
 
 
-def test_desktop_window_loads_page_and_stops_its_server(qtbot, tmp_path):
+def test_desktop_window_loads_page_and_stops_its_server(qtbot, tmp_path, monkeypatch):
     static = tmp_path / "web"
     static.mkdir()
     (static / "index.html").write_text("<title>Champion Lab</title>", encoding="utf-8")
@@ -112,6 +112,7 @@ def test_desktop_window_loads_page_and_stops_its_server(qtbot, tmp_path):
         teams_path=tmp_path / "teams.sqlite3",
         settings_path=tmp_path / "settings.json",
     )
+    services.snapshots.root = tmp_path / "data"
     window = WebDesktopWindow(static_root=static, port=0, services=services)
     qtbot.addWidget(window)
     window.show()
@@ -119,8 +120,25 @@ def test_desktop_window_loads_page_and_stops_its_server(qtbot, tmp_path):
     port = window.host.port
     assert window.centralWidget() is window.web_view
     assert window.web_view.url().host() == "127.0.0.1"
+    next(action for action in window.menuBar().actions() if action.text() == "资料更新").trigger()
+    dialog = window.update_dialog
+    assert dialog.isVisible()
+    assert window.updater.root == services.snapshots.root
+    assert window.updater.settings_path == services.settings_path
+    assert window.updater.timer.isActive()
+    package = str(tmp_path / "md.zip")
+    monkeypatch.setattr("champion_assistant.ui.update_dialog.QFileDialog.getOpenFileName",
+                        lambda *args: (package, ""))
+    calls = []
+    monkeypatch.setattr(window.updater, "run", lambda *args: calls.append(args))
+    next(button for button in dialog.actions if button.text() == "导入资料包").click()
+    assert calls == [("import", package)]
+    window.updater.updated.emit()
+    assert "重新打开工作台" in dialog.status_label.text()
     window.close()
     assert not window.host.running
+    assert not window.updater.timer.isActive()
+    assert not window.updater.initial_timer.isActive()
     with pytest.raises(OSError):
         http.client.HTTPConnection("127.0.0.1", port, timeout=1).connect()
 

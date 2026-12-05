@@ -129,7 +129,7 @@ function calculateADV(gen, attacker, defender, move, field) {
         const origDefBoost = desc.defenseBoost;
         const origAtkBoost = desc.attackBoost;
         let numAttacks = 1;
-        if (move.dropsStats && move.timesUsed > 1) {
+        if (move.timesUsed > 1) {
             desc.moveTurns = `over ${move.timesUsed} turns`;
             numAttacks = move.timesUsed;
         }
@@ -141,7 +141,7 @@ function calculateADV(gen, attacker, defender, move, field) {
         for (let times = 1; times < numAttacks; times++) {
             usedItems = (0, util_1.checkMultihitBoost)(gen, attacker, defender, move, field, desc, usedItems[0], usedItems[1]);
             const newAt = calculateAttackADV(gen, attacker, defender, move, desc, isCritical);
-            let newBp = calculateBasePowerADV(attacker, defender, move, desc);
+            let newBp = calculateBasePowerADV(attacker, defender, move, desc, times + 1);
             newBp = calculateBPModsADV(attacker, move, desc, newBp);
             let newBaseDmg = Math.floor(Math.floor((Math.floor((2 * lv) / 5 + 2) * newAt * newBp) / df) / 50);
             newBaseDmg = calculateFinalModsADV(newBaseDmg, attacker, move, field, desc, isCritical);

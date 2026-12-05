@@ -1,0 +1,77 @@
+{
+  "aliases": [
+    "涂标客"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 485,
+  "base_stats": {
+    "attack": 95,
+    "defense": 65,
+    "hp": 63,
+    "special_attack": 80,
+    "special_defense": 72,
+    "speed": 110
+  },
+  "data_ready": true,
+  "dex_number": 945,
+  "directory": "涂标客",
+  "form_name": null,
+  "images": {
+    "normal": {
+      "bytes": 13325,
+      "download_url": "https://archives.bulbagarden.net/media/upload/5/57/Menu_Champs_0945.png",
+      "file": "涂标客.png",
+      "height": 128,
+      "sha256": "94da2a199ba094fbfb86f34395c1af89de5ae53ff4a8af079e66cf8fa89f64a4",
+      "source_filename": "Champions_0945_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/2/29/Champions_0945_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 13722,
+      "download_url": "https://archives.bulbagarden.net/media/upload/c/cf/Menu_Champs_0945_shiny.png",
+      "file": "涂标客_闪光.png",
+      "height": 128,
+      "sha256": "e9b367677e9fc975fabde576574c062fa14b154595cb31b7c47d7956b320d4b8",
+      "source_filename": "Champions_0945_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/1/17/Champions_0945_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": null,
+  "name": "涂标客",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 945,
+  "opgg_key": "grafaiai",
+  "recognition_ready": true,
+  "record_id": "opgg:grafaiai",
+  "schema_version": 2,
+  "source_base_key": null,
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "grafaiai",
+  "species_name": "涂标客",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/grafaiai"
+  },
+  "type_names": [
+    "毒",
+    "一般"
+  ],
+  "types": [
+    "poison",
+    "normal"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/grafaiai"
+  }
+}

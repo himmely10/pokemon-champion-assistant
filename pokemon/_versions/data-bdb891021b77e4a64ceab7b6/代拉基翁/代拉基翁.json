@@ -1,0 +1,77 @@
+{
+  "aliases": [
+    "代拉基翁"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 580,
+  "base_stats": {
+    "attack": 129,
+    "defense": 90,
+    "hp": 91,
+    "special_attack": 72,
+    "special_defense": 90,
+    "speed": 108
+  },
+  "data_ready": true,
+  "dex_number": 639,
+  "directory": "代拉基翁",
+  "form_name": null,
+  "images": {
+    "normal": {
+      "bytes": 17262,
+      "download_url": "https://archives.bulbagarden.net/media/upload/7/7e/Menu_Champs_0639.png",
+      "file": "代拉基翁.png",
+      "height": 128,
+      "sha256": "7ddd19ca3d0be06686e810a593d372d131a7d9052b9bb5d0ac0d4040d8526b85",
+      "source_filename": "Champions_0639_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/7/77/Champions_0639_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 17730,
+      "download_url": "https://archives.bulbagarden.net/media/upload/8/80/Menu_Champs_0639_shiny.png",
+      "file": "代拉基翁_闪光.png",
+      "height": 128,
+      "sha256": "eabc62962da9bc2f3bb184673e980dd4cd124caae963a6993d2cc26297287195",
+      "source_filename": "Champions_0639_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/9/93/Champions_0639_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": null,
+  "name": "代拉基翁",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 639,
+  "opgg_key": "terrakion",
+  "recognition_ready": true,
+  "record_id": "opgg:terrakion",
+  "schema_version": 2,
+  "source_base_key": null,
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "terrakion",
+  "species_name": "代拉基翁",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/terrakion"
+  },
+  "type_names": [
+    "岩石",
+    "格斗"
+  ],
+  "types": [
+    "rock",
+    "fighting"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/terrakion"
+  }
+}

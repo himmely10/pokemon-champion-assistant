@@ -1,0 +1,759 @@
+{
+  "active_bundle": "data-935d9dd5db6e1dde5694331b",
+  "added": [
+    {
+      "dex_number": 326,
+      "name": "噗噗猪",
+      "opgg_key": "grumpig"
+    },
+    {
+      "dex_number": 330,
+      "name": "沙漠蜻蜓",
+      "opgg_key": "flygon"
+    },
+    {
+      "dex_number": 335,
+      "name": "猫鼬斩",
+      "opgg_key": "zangoose"
+    },
+    {
+      "dex_number": 336,
+      "name": "饭匙蛇",
+      "opgg_key": "seviper"
+    },
+    {
+      "dex_number": 352,
+      "name": "变隐龙",
+      "opgg_key": "kecleon"
+    },
+    {
+      "dex_number": 377,
+      "name": "雷吉洛克",
+      "opgg_key": "regirock"
+    },
+    {
+      "dex_number": 378,
+      "name": "雷吉艾斯",
+      "opgg_key": "regice"
+    },
+    {
+      "dex_number": 379,
+      "name": "雷吉斯奇鲁",
+      "opgg_key": "registeel"
+    },
+    {
+      "dex_number": 380,
+      "name": "拉帝亚斯",
+      "opgg_key": "latias"
+    },
+    {
+      "dex_number": 380,
+      "name": "超级拉帝亚斯",
+      "opgg_key": "mega-latias"
+    },
+    {
+      "dex_number": 381,
+      "name": "拉帝欧斯",
+      "opgg_key": "latios"
+    },
+    {
+      "dex_number": 381,
+      "name": "超级拉帝欧斯",
+      "opgg_key": "mega-latios"
+    },
+    {
+      "dex_number": 474,
+      "name": "多边兽乙型",
+      "opgg_key": "porygon-z"
+    },
+    {
+      "dex_number": 485,
+      "name": "席多蓝恩",
+      "opgg_key": "heatran"
+    },
+    {
+      "dex_number": 485,
+      "name": "超级席多蓝恩",
+      "opgg_key": "mega-heatran"
+    },
+    {
+      "dex_number": 486,
+      "name": "雷吉奇卡斯",
+      "opgg_key": "regigigas"
+    },
+    {
+      "dex_number": 615,
+      "name": "几何雪花",
+      "opgg_key": "cryogonal"
+    },
+    {
+      "dex_number": 638,
+      "name": "勾帕路翁",
+      "opgg_key": "cobalion"
+    },
+    {
+      "dex_number": 639,
+      "name": "代拉基翁",
+      "opgg_key": "terrakion"
+    },
+    {
+      "dex_number": 640,
+      "name": "毕力吉翁",
+      "opgg_key": "virizion"
+    },
+    {
+      "dex_number": 658,
+      "name": "甲贺忍蛙（牵绊变身）",
+      "opgg_key": "greninja-battle-bond"
+    },
+    {
+      "dex_number": 894,
+      "name": "雷吉艾勒奇",
+      "opgg_key": "regieleki"
+    },
+    {
+      "dex_number": 895,
+      "name": "雷吉铎拉戈",
+      "opgg_key": "regidrago"
+    },
+    {
+      "dex_number": 945,
+      "name": "涂标客",
+      "opgg_key": "grafaiai"
+    },
+    {
+      "dex_number": 973,
+      "name": "缠红鹤",
+      "opgg_key": "flamigo"
+    },
+    {
+      "dex_number": 977,
+      "name": "吃吼霸",
+      "opgg_key": "dondozo"
+    },
+    {
+      "dex_number": 978,
+      "name": "米立龙（上弓姿势）",
+      "opgg_key": "tatsugiri-curly"
+    },
+    {
+      "dex_number": 978,
+      "name": "米立龙（下垂姿势）",
+      "opgg_key": "tatsugiri-droopy"
+    },
+    {
+      "dex_number": 978,
+      "name": "米立龙（平挺姿势）",
+      "opgg_key": "tatsugiri-stretchy"
+    },
+    {
+      "dex_number": 978,
+      "name": "超级米立龙（上弓姿势）",
+      "opgg_key": "mega-tatsugiri-curly"
+    },
+    {
+      "dex_number": 978,
+      "name": "超级米立龙（下垂姿势）",
+      "opgg_key": "mega-tatsugiri-droopy"
+    },
+    {
+      "dex_number": 978,
+      "name": "超级米立龙（平挺姿势）",
+      "opgg_key": "mega-tatsugiri-stretchy"
+    }
+  ],
+  "changed": [
+    {
+      "fields": [
+        "aliases"
+      ],
+      "name": "风速狗（洗翠）"
+    },
+    {
+      "fields": [
+        "aliases"
+      ],
+      "name": "火暴兽（洗翠）"
+    },
+    {
+      "fields": [
+        "aliases"
+      ],
+      "name": "大剑鬼（洗翠）"
+    },
+    {
+      "fields": [
+        "aliases"
+      ],
+      "name": "索罗亚克（洗翠）"
+    },
+    {
+      "fields": [
+        "aliases"
+      ],
+      "name": "黏美龙（洗翠）"
+    },
+    {
+      "fields": [
+        "aliases"
+      ],
+      "name": "冰岩怪（洗翠）"
+    },
+    {
+      "fields": [
+        "aliases"
+      ],
+      "name": "狙射树枭（洗翠）"
+    }
+  ],
+  "checked_at": "2026-12-05T20:07:38.021484+00:00",
+  "conflicts": [],
+  "download_available": [],
+  "downloads": {
+    "image_fetches": 64,
+    "local_images_reused": 782
+  },
+  "file_library_batches": 1,
+  "has_changes": true,
+  "http": [
+    {
+      "sha256": "3a72dfab849a074ab3d063d8661a960346ae1b2c284391e6ef8d2291d4ffe2fd",
+      "status": 200,
+      "url": "https://op.gg/zh-cn/pokemon-champions/pokedex"
+    },
+    {
+      "sha256": "8e76b9fb1fd0091b967b576439726f6273ac5459a72ec4b994be468972ba6b85",
+      "status": 200,
+      "url": "https://wiki.52poke.com/zh-hans/宝可梦列表（Champions）"
+    },
+    {
+      "sha256": "0c4a4dc4011b933901c64466f8138e61f580dfeb0132c7a135c2295db2539977",
+      "status": 200,
+      "url": "https://wiki.52poke.com/api.php?action=query&format=json&titles=File%3AChampions_0045F_Sprite.png%7CFile%3AChampions_0045F_s_Sprite.png%7CFile%3AChampions_0257F_Sprite.png%7CFile%3AChampions_0257F_s_Sprite.png%7CFile%3AChampions_0398F_Sprite.png%7CFile%3AChampions_0398F_s_Sprite.png&prop=imageinfo&iiprop=url%7Csize"
+    },
+    {
+      "sha256": "b9aefe8dc83d0532d14875963b2a83ccb7a44cac6832e632cfb04dd102c3133b",
+      "status": 200,
+      "url": "https://op.gg/zh-cn/pokemon-champions/moves"
+    },
+    {
+      "sha256": "0b9414b8c7696dd8b03272b56944ab63540f3776bf1751c5850e7b384c7c432e",
+      "status": 200,
+      "url": "https://wiki.52poke.com/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csha1%7Csize&titles=File%3AChampions_0326_Sprite.png%7CFile%3AChampions_0326_s_Sprite.png%7CFile%3AChampions_0330_Sprite.png%7CFile%3AChampions_0330_s_Sprite.png%7CFile%3AChampions_0335_Sprite.png%7CFile%3AChampions_0335_s_Sprite.png%7CFile%3AChampions_0336_Sprite.png%7CFile%3AChampions_0336_s_Sprite.png%7CFile%3AChampions_0352_Sprite.png%7CFile%3AChampions_0352_s_Sprite.png%7CFile%3AChampions_0377_Sprite.png%7CFile%3AChampions_0377_s_Sprite.png%7CFile%3AChampions_0378_Sprite.png%7CFile%3AChampions_0378_s_Sprite.png%7CFile%3AChampions_0379_Sprite.png%7CFile%3AChampions_0379_s_Sprite.png%7CFile%3AChampions_0380M_Sprite.png%7CFile%3AChampions_0380M_s_Sprite.png%7CFile%3AChampions_0380_Sprite.png%7CFile%3AChampions_0380_s_Sprite.png%7CFile%3AChampions_0381M_Sprite.png%7CFile%3AChampions_0381M_s_Sprite.png%7CFile%3AChampions_0381_Sprite.png%7CFile%3AChampions_0381_s_Sprite.png%7CFile%3AChampions_0474_Sprite.png%7CFile%3AChampions_0474_s_Sprite.png%7CFile%3AChampions_0485M_Sprite.png%7CFile%3AChampions_0485M_s_Sprite.png%7CFile%3AChampions_0485_Sprite.png%7CFile%3AChampions_0485_s_Sprite.png%7CFile%3AChampions_0486_Sprite.png%7CFile%3AChampions_0486_s_Sprite.png%7CFile%3AChampions_0615_Sprite.png%7CFile%3AChampions_0615_s_Sprite.png%7CFile%3AChampions_0638_Sprite.png%7CFile%3AChampions_0638_s_Sprite.png%7CFile%3AChampions_0639_Sprite.png%7CFile%3AChampions_0639_s_Sprite.png%7CFile%3AChampions_0640_Sprite.png%7CFile%3AChampions_0640_s_Sprite.png"
+    },
+    {
+      "sha256": "428478d4a943450d6c5c7dc5ca77f687863229133aa50f97b852cca639b1a995",
+      "status": 200,
+      "url": "https://wiki.52poke.com/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csha1%7Csize&titles=File%3AChampions_0658_Sprite.png%7CFile%3AChampions_0658_s_Sprite.png%7CFile%3AChampions_0894_Sprite.png%7CFile%3AChampions_0894_s_Sprite.png%7CFile%3AChampions_0895_Sprite.png%7CFile%3AChampions_0895_s_Sprite.png%7CFile%3AChampions_0945_Sprite.png%7CFile%3AChampions_0945_s_Sprite.png%7CFile%3AChampions_0973_Sprite.png%7CFile%3AChampions_0973_s_Sprite.png%7CFile%3AChampions_0977_Sprite.png%7CFile%3AChampions_0977_s_Sprite.png%7CFile%3AChampions_0978D_Sprite.png%7CFile%3AChampions_0978D_s_Sprite.png%7CFile%3AChampions_0978M_Sprite.png%7CFile%3AChampions_0978M_s_Sprite.png%7CFile%3AChampions_0978S_Sprite.png%7CFile%3AChampions_0978S_s_Sprite.png%7CFile%3AChampions_0978_Sprite.png%7CFile%3AChampions_0978_s_Sprite.png"
+    },
+    {
+      "sha256": "2d4b79441a4a4fd3d47d581296c6eb0c42ca57112eea05c6619824e1bc4d16ac",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csha1%7Csize&titles=File%3AMenu_Champs_0326.png%7CFile%3AMenu_Champs_0326_shiny.png%7CFile%3AMenu_Champs_0330.png%7CFile%3AMenu_Champs_0330_shiny.png%7CFile%3AMenu_Champs_0335.png%7CFile%3AMenu_Champs_0335_shiny.png%7CFile%3AMenu_Champs_0336.png%7CFile%3AMenu_Champs_0336_shiny.png%7CFile%3AMenu_Champs_0352.png%7CFile%3AMenu_Champs_0352_shiny.png%7CFile%3AMenu_Champs_0377.png%7CFile%3AMenu_Champs_0377_shiny.png%7CFile%3AMenu_Champs_0378.png%7CFile%3AMenu_Champs_0378_shiny.png%7CFile%3AMenu_Champs_0379.png%7CFile%3AMenu_Champs_0379_shiny.png%7CFile%3AMenu_Champs_0380-Mega.png%7CFile%3AMenu_Champs_0380-Mega_shiny.png%7CFile%3AMenu_Champs_0380.png%7CFile%3AMenu_Champs_0380_shiny.png%7CFile%3AMenu_Champs_0381-Mega.png%7CFile%3AMenu_Champs_0381-Mega_shiny.png%7CFile%3AMenu_Champs_0381.png%7CFile%3AMenu_Champs_0381_shiny.png%7CFile%3AMenu_Champs_0474.png%7CFile%3AMenu_Champs_0474_shiny.png%7CFile%3AMenu_Champs_0485-Mega.png%7CFile%3AMenu_Champs_0485-Mega_shiny.png%7CFile%3AMenu_Champs_0485.png%7CFile%3AMenu_Champs_0485_shiny.png%7CFile%3AMenu_Champs_0486.png%7CFile%3AMenu_Champs_0486_shiny.png%7CFile%3AMenu_Champs_0615.png%7CFile%3AMenu_Champs_0615_shiny.png%7CFile%3AMenu_Champs_0638.png%7CFile%3AMenu_Champs_0638_shiny.png%7CFile%3AMenu_Champs_0639.png%7CFile%3AMenu_Champs_0639_shiny.png%7CFile%3AMenu_Champs_0640.png%7CFile%3AMenu_Champs_0640_shiny.png"
+    },
+    {
+      "sha256": "55c86b6b8967130fa60226dffce50f6c88b61396cb313b6187be5e10efe3cf1f",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csha1%7Csize&titles=File%3AMenu_Champs_0658.png%7CFile%3AMenu_Champs_0658_shiny.png%7CFile%3AMenu_Champs_0894.png%7CFile%3AMenu_Champs_0894_shiny.png%7CFile%3AMenu_Champs_0895.png%7CFile%3AMenu_Champs_0895_shiny.png%7CFile%3AMenu_Champs_0945.png%7CFile%3AMenu_Champs_0945_shiny.png%7CFile%3AMenu_Champs_0973.png%7CFile%3AMenu_Champs_0973_shiny.png%7CFile%3AMenu_Champs_0977.png%7CFile%3AMenu_Champs_0977_shiny.png%7CFile%3AMenu_Champs_0978-Droopy.png%7CFile%3AMenu_Champs_0978-Droopy_shiny.png%7CFile%3AMenu_Champs_0978-Mega.png%7CFile%3AMenu_Champs_0978-Mega_shiny.png%7CFile%3AMenu_Champs_0978-Stretchy.png%7CFile%3AMenu_Champs_0978-Stretchy_shiny.png%7CFile%3AMenu_Champs_0978.png%7CFile%3AMenu_Champs_0978_shiny.png"
+    },
+    {
+      "sha256": "364110bd0c913cbd21894031461940093e3a728262552ac0fca55ff0a4d876bd",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/a/a5/Menu_Champs_0326.png"
+    },
+    {
+      "sha256": "06e137da3bd6fae6c181f40f9cc0e6060b820a7668330574e5761a61ddd1104a",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/0/04/Menu_Champs_0326_shiny.png"
+    },
+    {
+      "sha256": "3813bedf37b1ac7f9378075a157b2479f810f503a4327d4910a086b47ee60319",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/a/ad/Menu_Champs_0330.png"
+    },
+    {
+      "sha256": "b6907cadab768d37bea980c6d3b534aeb651b9207b1fb1b312ed986008ca8810",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/1/19/Menu_Champs_0330_shiny.png"
+    },
+    {
+      "sha256": "e759191d88e23395b4cb5c1553cbda7658923d2df065c4db343e3bb5948a3b85",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/3/30/Menu_Champs_0335.png"
+    },
+    {
+      "sha256": "3d4e107e991754165cd87a3a0267da69a350968fc196579842f73ffbfb0025ac",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/f/f4/Menu_Champs_0335_shiny.png"
+    },
+    {
+      "sha256": "40d24eb2cd12c0c22c81bd58f68264a395d392c54a8b2eab8afee4059e9aae6d",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/9/9f/Menu_Champs_0336.png"
+    },
+    {
+      "sha256": "db18de9c36bf94f921ff8bd9b76d5d23ae13e0a02c90c6d26317ec5923e66d96",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/b/bc/Menu_Champs_0336_shiny.png"
+    },
+    {
+      "sha256": "9f5170dee78e5bc2514ecae7c6d687c7b7b5ff56321378a291c70dc37b3ff81a",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/a/a8/Menu_Champs_0352.png"
+    },
+    {
+      "sha256": "22be7ba350ff53b9797c7a8fea4cfad7e4cc763894a20f58ba63d1d0274fb899",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/5/5a/Menu_Champs_0352_shiny.png"
+    },
+    {
+      "sha256": "009363faa622d4409e3268269c08c8ffa6f9782bb8b99e398bfb59a442c1f964",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/0/07/Menu_Champs_0377.png"
+    },
+    {
+      "sha256": "ca46e1c29edf266dac5183bda73166e6b4ca800a52d1211e2ad571eb8db3843c",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/c/cd/Menu_Champs_0377_shiny.png"
+    },
+    {
+      "sha256": "1e0e245d9600a6befa7abebf79a79d6cb82207dda25f3334fb4bce1c549500ae",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/4/41/Menu_Champs_0378.png"
+    },
+    {
+      "sha256": "e7e11f762048db6b334a7d96a0abf1224deaa05e370f67770bcd3cbb8b2b212f",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/3/32/Menu_Champs_0378_shiny.png"
+    },
+    {
+      "sha256": "5b69dcb16baaa3d028005cdc6adf3f2606adda122d5f3ed282e19333b4c66fc9",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/5/5a/Menu_Champs_0379.png"
+    },
+    {
+      "sha256": "b075d2fe1f7d44f24fc0d6274c022a0f3a9571952cc02e1ddc8e4eacb16cbfe9",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/1/17/Menu_Champs_0379_shiny.png"
+    },
+    {
+      "sha256": "54fcdd6708eb84a5b51bf636a55b4fee042e5baa7ffeeb8415adcf4fc42f3415",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/d/da/Menu_Champs_0380.png"
+    },
+    {
+      "sha256": "4d1138b49b3bfe0ddc55ba4284208ee25738b41732bae57320d78d39a3e468b8",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/f/f7/Menu_Champs_0380_shiny.png"
+    },
+    {
+      "sha256": "7b8948e9b45651121480286e096eaff0c80f165d56c86a531dd8acef2a2c6b0a",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/d/d2/Menu_Champs_0380-Mega.png"
+    },
+    {
+      "sha256": "c9b99f44f0a61f894ca3798146eba703973e6f113d784e3004a8be18ecc4c2f6",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/1/1f/Menu_Champs_0380-Mega_shiny.png"
+    },
+    {
+      "sha256": "e80518509ebcf7b754cf4db458f8510301bc2fda0537b4701bc8e2bd0f476a9f",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/a/a5/Menu_Champs_0381.png"
+    },
+    {
+      "sha256": "adfd23530208a471a91f1d431f6247964dd5b1022de2a0dda6d24b758f373e9a",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/7/70/Menu_Champs_0381_shiny.png"
+    },
+    {
+      "sha256": "530e6c39e6b41739f86d8e6bf1c5f7b4300ff967ce92bdcb07b0478a3ddec000",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/e/e7/Menu_Champs_0381-Mega.png"
+    },
+    {
+      "sha256": "9c4ed5691dfe2a676598b2328470426963813b00e655f727890529669708449f",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/3/35/Menu_Champs_0381-Mega_shiny.png"
+    },
+    {
+      "sha256": "df33ddd08f3525d2912a0c5b32bc230cbacc03615963e92267ccc0fc74a636d6",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/d/db/Menu_Champs_0474.png"
+    },
+    {
+      "sha256": "99305be868c2f0092ea3eb91c8eb302012c935b7c1374c1a7192d282ae0ac346",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/b/b0/Menu_Champs_0474_shiny.png"
+    },
+    {
+      "sha256": "5429e8af2361e0f407cdc5284a6835cb193301a2f0380e43713c6c9733ed03d7",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/9/96/Menu_Champs_0485.png"
+    },
+    {
+      "sha256": "dade9288edf2b9daea1ca39882e05f3f749d0795715b4bd24d5eee87cc78b6f8",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/5/52/Menu_Champs_0485_shiny.png"
+    },
+    {
+      "sha256": "d5e6e4f01fa0389d352d0d78f9562e4d10daaaf702f69ec3fc6729be86f03d1f",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/f/f0/Menu_Champs_0485-Mega.png"
+    },
+    {
+      "sha256": "bcce567e3a68c7db0f8bd3dc8d30b31cb775f4a7d08cf3bb1ad034eb168021b2",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/7/74/Menu_Champs_0485-Mega_shiny.png"
+    },
+    {
+      "sha256": "e4ca4ad7050b9fd725936d2d9e046afb31a84be4ad6eb9ac518a57b6609178e7",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/b/b2/Menu_Champs_0486.png"
+    },
+    {
+      "sha256": "75ae4c09d9ee4c43f75a3cc8473557fbc76c9140f11a01615170f8df25b6890d",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/d/d0/Menu_Champs_0486_shiny.png"
+    },
+    {
+      "sha256": "d0e60062a0ed3f8b55ed332ffa3388ca414bd4b6319740fb9e74a120668998a5",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/c/c4/Menu_Champs_0615.png"
+    },
+    {
+      "sha256": "b6b629f69ced21bc0eb6944bd3d815e61b013b98022892e0f1a62fbd8a037956",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/3/3b/Menu_Champs_0615_shiny.png"
+    },
+    {
+      "sha256": "cb6a252f587c79dae7143487932ed6c0152d355fd49a40e48aab60ce28f8adf5",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/9/94/Menu_Champs_0638.png"
+    },
+    {
+      "sha256": "8f43284a985fe97cb610210bb0687bc7cb0fa4e15c7a0df80f865f1520075cbb",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/1/1a/Menu_Champs_0638_shiny.png"
+    },
+    {
+      "sha256": "7ddd19ca3d0be06686e810a593d372d131a7d9052b9bb5d0ac0d4040d8526b85",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/7/7e/Menu_Champs_0639.png"
+    },
+    {
+      "sha256": "eabc62962da9bc2f3bb184673e980dd4cd124caae963a6993d2cc26297287195",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/8/80/Menu_Champs_0639_shiny.png"
+    },
+    {
+      "sha256": "2d2a8eb8fee3c162e314f3ed924eba76072db8df9ee6bd5c5af4330b14117851",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/9/95/Menu_Champs_0640.png"
+    },
+    {
+      "sha256": "fc6b4d4dfd5ac9d1dc08c1e4f61d0065815585a1ad34b0ae0b53d1b07aecc41e",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/2/24/Menu_Champs_0640_shiny.png"
+    },
+    {
+      "sha256": "5e955a273000302f1eeb1df0eeff6d6785780bd496985e0156fcae442c109fe3",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/5/5a/Menu_Champs_0658.png"
+    },
+    {
+      "sha256": "4e0b4db777b2e63eb758beda4557adfa7820522e2bca2df96151d9e274c1f57b",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/4/4d/Menu_Champs_0658_shiny.png"
+    },
+    {
+      "sha256": "01ace1cafbd9d42d114a42faa0f62445e92a43ed8c89b7b7a717226ac2c2a211",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/a/a7/Menu_Champs_0894.png"
+    },
+    {
+      "sha256": "be31287bd4bd37843906ca8ad2fe453a46fa8a82d1efda8d613b6385f41c633a",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/f/f9/Menu_Champs_0894_shiny.png"
+    },
+    {
+      "sha256": "31bfb0f1600d9d3975e3bb0238e2af4b34c29e5c2e0ef7034462bbc8a3285e7e",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/2/2b/Menu_Champs_0895.png"
+    },
+    {
+      "sha256": "de3e25e33103812f6fbd7d69d9a818b703390bc8dda98f643928493a51d55e50",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/a/a6/Menu_Champs_0895_shiny.png"
+    },
+    {
+      "sha256": "94da2a199ba094fbfb86f34395c1af89de5ae53ff4a8af079e66cf8fa89f64a4",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/5/57/Menu_Champs_0945.png"
+    },
+    {
+      "sha256": "e9b367677e9fc975fabde576574c062fa14b154595cb31b7c47d7956b320d4b8",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/c/cf/Menu_Champs_0945_shiny.png"
+    },
+    {
+      "sha256": "9344d98344736f1fa00722eb7ef5318ec156bc40187dc282dd14aaf0c3b4feef",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/f/f6/Menu_Champs_0973.png"
+    },
+    {
+      "sha256": "f2217aa7ba186a74b0ce98ad45e57dd6388f30ca7cd6f05a3442bb5ba5a59fcb",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/d/df/Menu_Champs_0973_shiny.png"
+    },
+    {
+      "sha256": "641eba32fdddab2dd244e18b0f61d8c8e356b723c5f27c9a42368b4af921efba",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/b/b7/Menu_Champs_0977.png"
+    },
+    {
+      "sha256": "63c43336e468392e0d52a4a0775f7fd7bae0bb832f1abfec1f5b93af93247915",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/8/8d/Menu_Champs_0977_shiny.png"
+    },
+    {
+      "sha256": "a3d5e1c41ad0c73d0e3fb91cadf45ccbeac60d98fdab3aa865a9406168de02a9",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/f/f5/Menu_Champs_0978.png"
+    },
+    {
+      "sha256": "ac5b6a778af77454e546eb1d768de77e468df8d5bae70c575cbbcfc437473690",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/d/dc/Menu_Champs_0978_shiny.png"
+    },
+    {
+      "sha256": "b9d5f1361bc4c596dc48af66ed0a93d6c57455732e0ae1d2f770b725fa0c2e21",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/b/bf/Menu_Champs_0978-Droopy.png"
+    },
+    {
+      "sha256": "17ae1b603e69b421547ecb8a235576b9323a348bf1d0e3999886d57bb7dfcb18",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/6/68/Menu_Champs_0978-Droopy_shiny.png"
+    },
+    {
+      "sha256": "95833c5db62336c6bc019dd844326a4a5420c4be1c7d9c0c1d11cf48d4e6e1a9",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/b/b8/Menu_Champs_0978-Stretchy.png"
+    },
+    {
+      "sha256": "5890ab3cb920486ee5b7a3721f7a2790afb7fe829510253561149abc50983bfe",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/9/95/Menu_Champs_0978-Stretchy_shiny.png"
+    },
+    {
+      "sha256": "11a3eec2d514c73e10f082a9f5df71e3e43bf0f6f95cdf6f56c953be79e87d33",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/8/8f/Menu_Champs_0978-Mega.png"
+    },
+    {
+      "sha256": "fe4795dfff20cef74456cd2ec28c96561feb9fd07cc88dd79dce894bb5d3d85a",
+      "status": 200,
+      "url": "https://archives.bulbagarden.net/media/upload/3/3d/Menu_Champs_0978-Mega_shiny.png"
+    },
+    {
+      "sha256": "11a3eec2d514c73e10f082a9f5df71e3e43bf0f6f95cdf6f56c953be79e87d33",
+      "status": "reused",
+      "url": "https://archives.bulbagarden.net/media/upload/8/8f/Menu_Champs_0978-Mega.png"
+    },
+    {
+      "sha256": "fe4795dfff20cef74456cd2ec28c96561feb9fd07cc88dd79dce894bb5d3d85a",
+      "status": "reused",
+      "url": "https://archives.bulbagarden.net/media/upload/3/3d/Menu_Champs_0978-Mega_shiny.png"
+    },
+    {
+      "sha256": "11a3eec2d514c73e10f082a9f5df71e3e43bf0f6f95cdf6f56c953be79e87d33",
+      "status": "reused",
+      "url": "https://archives.bulbagarden.net/media/upload/8/8f/Menu_Champs_0978-Mega.png"
+    },
+    {
+      "sha256": "fe4795dfff20cef74456cd2ec28c96561feb9fd07cc88dd79dce894bb5d3d85a",
+      "status": "reused",
+      "url": "https://archives.bulbagarden.net/media/upload/3/3d/Menu_Champs_0978-Mega_shiny.png"
+    }
+  ],
+  "image_source_changes": [
+    "噗噗猪",
+    "沙漠蜻蜓",
+    "猫鼬斩",
+    "饭匙蛇",
+    "变隐龙",
+    "雷吉洛克",
+    "雷吉艾斯",
+    "雷吉斯奇鲁",
+    "拉帝亚斯",
+    "超级拉帝亚斯",
+    "拉帝欧斯",
+    "超级拉帝欧斯",
+    "多边兽乙型",
+    "席多蓝恩",
+    "超级席多蓝恩",
+    "雷吉奇卡斯",
+    "几何雪花",
+    "勾帕路翁",
+    "代拉基翁",
+    "毕力吉翁",
+    "甲贺忍蛙（牵绊变身）",
+    "雷吉艾勒奇",
+    "雷吉铎拉戈",
+    "涂标客",
+    "缠红鹤",
+    "吃吼霸",
+    "米立龙（上弓姿势）",
+    "米立龙（下垂姿势）",
+    "米立龙（平挺姿势）",
+    "超级米立龙（上弓姿势）",
+    "超级米立龙（下垂姿势）",
+    "超级米立龙（平挺姿势）"
+  ],
+  "large_removal": false,
+  "missing_source": [
+    "飘浮泡泡（雨水的样子）",
+    "飘浮泡泡（太阳的样子）",
+    "飘浮泡泡（雪云的样子）",
+    "莫鲁贝可（空腹花纹）"
+  ],
+  "move_count": 920,
+  "moves_changed": true,
+  "new_species": [
+    {
+      "dex_number": 326,
+      "name": "噗噗猪"
+    },
+    {
+      "dex_number": 330,
+      "name": "沙漠蜻蜓"
+    },
+    {
+      "dex_number": 335,
+      "name": "猫鼬斩"
+    },
+    {
+      "dex_number": 336,
+      "name": "饭匙蛇"
+    },
+    {
+      "dex_number": 352,
+      "name": "变隐龙"
+    },
+    {
+      "dex_number": 377,
+      "name": "雷吉洛克"
+    },
+    {
+      "dex_number": 378,
+      "name": "雷吉艾斯"
+    },
+    {
+      "dex_number": 379,
+      "name": "雷吉斯奇鲁"
+    },
+    {
+      "dex_number": 380,
+      "name": "拉帝亚斯"
+    },
+    {
+      "dex_number": 381,
+      "name": "拉帝欧斯"
+    },
+    {
+      "dex_number": 474,
+      "name": "多边兽乙型"
+    },
+    {
+      "dex_number": 485,
+      "name": "席多蓝恩"
+    },
+    {
+      "dex_number": 486,
+      "name": "雷吉奇卡斯"
+    },
+    {
+      "dex_number": 615,
+      "name": "几何雪花"
+    },
+    {
+      "dex_number": 638,
+      "name": "勾帕路翁"
+    },
+    {
+      "dex_number": 639,
+      "name": "代拉基翁"
+    },
+    {
+      "dex_number": 640,
+      "name": "毕力吉翁"
+    },
+    {
+      "dex_number": 894,
+      "name": "雷吉艾勒奇"
+    },
+    {
+      "dex_number": 895,
+      "name": "雷吉铎拉戈"
+    },
+    {
+      "dex_number": 945,
+      "name": "涂标客"
+    },
+    {
+      "dex_number": 973,
+      "name": "缠红鹤"
+    },
+    {
+      "dex_number": 977,
+      "name": "吃吼霸"
+    },
+    {
+      "dex_number": 978,
+      "name": "米立龙"
+    }
+  ],
+  "note": "来源规则标签不等于当前赛季合法性；未列出的历史条目保留，不自动退签或删除。",
+  "operation": "sync",
+  "pending_assets": [
+    "霸王花（雌性）",
+    "火焰鸡（雌性）",
+    "姆克鹰（雌性）",
+    "颤弦蝾螈（低调的样子）",
+    "怒鹦哥（蓝羽毛）",
+    "怒鹦哥（黄羽毛）",
+    "怒鹦哥（白羽毛）"
+  ],
+  "published_bundle": "data-bdb891021b77e4a64ceab7b6",
+  "removed_candidate": [],
+  "requested_battle_format": "double",
+  "schema_migration_required": true,
+  "source_count": 384,
+  "source_is_new_count": 32,
+  "source_mode": "live_revalidated",
+  "source_regulations": [
+    "M-A",
+    "M-B",
+    "M-C",
+    "M-D"
+  ],
+  "source_urls": [
+    "https://op.gg/zh-cn/pokemon-champions/pokedex",
+    "https://wiki.52poke.com/zh-hans/宝可梦列表（Champions）",
+    "https://op.gg/zh-cn/pokemon-champions/moves"
+  ],
+  "source_version": "d472dcdab20644fc8fe087e3378725f34cfe45861a0fd472d584ebdceb9d2c6a",
+  "statistics_included": false,
+  "status": "published",
+  "unmapped": [],
+  "validation": {
+    "bundle_id": "data-bdb891021b77e4a64ceab7b6",
+    "forms": 430,
+    "images": 846,
+    "pending_assets": 7,
+    "recognition_ready": 423,
+    "reference_schema": 1,
+    "species": 254
+  }
+}

@@ -13,6 +13,7 @@ import zipfile
 import requests
 
 from .storage import atomic_bytes, confined, digest, read_json, save_json, update_lock, validate_bundle
+from .snapshot import READABLE_RULE_VERSIONS
 from ..damage import RULE_VERSION
 
 MAX_DOWNLOAD = 512 * 1024 * 1024
@@ -48,7 +49,8 @@ def read_package(archive, destination, cancelled=None):
         meta = json.loads(z.read('package.json'))
         if meta.get('schema_version') != SCHEMA or not isinstance(meta.get('files'), dict):
             raise ValueError('不支持的资料包版本')
-        if meta.get('rule_version', RULE_VERSION) != RULE_VERSION:
+        package_rule = meta.get('rule_version', RULE_VERSION)
+        if package_rule not in READABLE_RULE_VERSIONS:
             raise ValueError('资料包要求其他伤害规则版本，请先升级程序')
         catalog_id = meta.get('catalog_id', '')
         if not re.fullmatch(r'data-[a-z0-9-]{1,75}', catalog_id):
@@ -69,7 +71,10 @@ def read_package(archive, destination, cancelled=None):
             if digest(content) != checksum:
                 raise ValueError('资料文件校验失败：' + name)
             atomic_bytes(confined(destination, name), content)
-    validate_bundle(destination / '_versions' / catalog_id)
+    catalog = destination / '_versions' / catalog_id
+    validate_bundle(catalog)
+    if read_json(catalog / 'manifest.json').get('rule_version', package_rule) != package_rule:
+        raise ValueError('资料包与图鉴声明的伤害规则版本不一致')
     return meta
 
 

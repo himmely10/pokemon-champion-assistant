@@ -1,0 +1,75 @@
+{
+  "aliases": [
+    "多边兽乙型"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 535,
+  "base_stats": {
+    "attack": 80,
+    "defense": 70,
+    "hp": 85,
+    "special_attack": 135,
+    "special_defense": 75,
+    "speed": 90
+  },
+  "data_ready": true,
+  "dex_number": 474,
+  "directory": "多边兽乙型",
+  "form_name": null,
+  "images": {
+    "normal": {
+      "bytes": 9916,
+      "download_url": "https://archives.bulbagarden.net/media/upload/d/db/Menu_Champs_0474.png",
+      "file": "多边兽乙型.png",
+      "height": 128,
+      "sha256": "df33ddd08f3525d2912a0c5b32bc230cbacc03615963e92267ccc0fc74a636d6",
+      "source_filename": "Champions_0474_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/4/42/Champions_0474_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 9926,
+      "download_url": "https://archives.bulbagarden.net/media/upload/b/b0/Menu_Champs_0474_shiny.png",
+      "file": "多边兽乙型_闪光.png",
+      "height": 128,
+      "sha256": "99305be868c2f0092ea3eb91c8eb302012c935b7c1374c1a7192d282ae0ac346",
+      "source_filename": "Champions_0474_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/c/c3/Champions_0474_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": null,
+  "name": "多边兽乙型",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 474,
+  "opgg_key": "porygon-z",
+  "recognition_ready": true,
+  "record_id": "opgg:porygon-z",
+  "schema_version": 2,
+  "source_base_key": null,
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "porygon-z",
+  "species_name": "多边兽乙型",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/porygon-z"
+  },
+  "type_names": [
+    "一般"
+  ],
+  "types": [
+    "normal"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/porygon-z"
+  }
+}

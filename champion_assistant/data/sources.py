@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import hashlib
 import json
 import re
 import time
@@ -15,7 +16,9 @@ from PIL import Image
 from .storage import TYPE_NAMES, atomic_bytes, confined, digest, now, read_json, save_json
 
 OPGG_URL = "https://op.gg/zh-cn/pokemon-champions/pokedex"
+MOVES_URL = OPGG_URL.rsplit("/", 1)[0] + "/moves"
 WIKI_URL = "https://wiki.52poke.com/zh-hans/宝可梦列表（Champions）"
+ARCHIVE_API = "https://archives.bulbagarden.net/w/api.php"
 STAT_MAP = {"hp": "hp", "attack": "attack", "defense": "defense", "spAttack": "special_attack",
             "spDefense": "special_defense", "speed": "speed"}
 
@@ -28,9 +31,12 @@ class HttpCache:
         self.sleep = sleep
         self.events = []
 
-    def get(self, url, *, immutable=False, png=False):
+    def get(self, url, *, immutable=False, png=False, expected_sha1=None):
         parsed = urlparse(url)
-        if parsed.scheme != "https" or parsed.hostname not in {"op.gg", "s-stats-platform-cdn.op.gg", "wiki.52poke.com", "media.52poke.com"}:
+        archive_source = parsed.hostname == "archives.bulbagarden.net" and (
+            parsed.path == "/w/api.php" or parsed.path.startswith("/media/upload/"))
+        if parsed.scheme != "https" or (not archive_source and parsed.hostname not in {
+                "op.gg", "s-stats-platform-cdn.op.gg", "wiki.52poke.com", "media.52poke.com"}):
             raise ValueError(f"不支持的资料来源：{url}")
         key = digest(url.encode("utf-8"))
         meta_path = confined(self.root, f"requests/{key}.json")
@@ -40,6 +46,8 @@ class HttpCache:
             path = confined(self.root, f"blobs/{meta['sha256']}")
             if path.exists() and digest(path.read_bytes()) == meta["sha256"]:
                 cached = path.read_bytes()
+                if expected_sha1 and hashlib.sha1(cached).hexdigest() != expected_sha1:
+                    cached = None
         if immutable and cached is not None:
             self.events.append({"url": url, "status": "reused", "sha256": meta["sha256"]})
             return cached
@@ -76,6 +84,8 @@ class HttpCache:
                     raise ValueError(f"来源内容为空或超出大小限制：{url}")
                 if png:
                     verify_sprite(content)
+                if expected_sha1 and hashlib.sha1(content).hexdigest() != expected_sha1:
+                    raise ValueError("备用图标的内容与主来源校验值不符")
                 checksum = digest(content)
                 atomic_bytes(confined(self.root, f"blobs/{checksum}"), content)
                 save_json(meta_path, {"url": url, "sha256": checksum, "checked_at": now(),
@@ -95,6 +105,70 @@ def verify_sprite(content):
         if image.format != "PNG" or image.size != (128, 128) or "A" not in image.getbands():
             raise ValueError("图标需要 128x128 带透明通道的 Champions PNG")
         image.verify()
+
+
+def wiki_file_info(api, names, client):
+    result = {}
+    for offset in range(0, len(names), 40):
+        batch = names[offset:offset + 40]
+        url = api + "?" + urlencode({"action": "query", "format": "json", "prop": "imageinfo",
+                                     "iiprop": "url|sha1|size", "titles": "|".join("File:" + n for n in batch)})
+        pages = json.loads(client.get(url)).get("query", {}).get("pages")
+        if not isinstance(pages, dict):
+            raise ValueError("图标文件库返回不完整元数据")
+        for page in pages.values():
+            name = page["title"].removeprefix("File:").replace(" ", "_")
+            info = page.get("imageinfo", [])
+            if name in batch and info and info[0].get("width") == info[0].get("height") == 128:
+                result[name] = info[0]
+    return result
+
+
+def archive_candidates(intents, client):
+    """Bind alternate downloads to the original file's public SHA-1, size and identity."""
+    names = {a["source_filename"]: a["source_url"] for a in intents}
+    originals = wiki_file_info("https://wiki.52poke.com/api.php", sorted(names), client)
+    suffixes = {"": "", "M": "-Mega", "MX": "-Mega_X", "MY": "-Mega_Y", "MZ": "-Mega_Z",
+                "A": "-Alola", "G": "-Galar", "H": "-Hisui"}
+    translations = {}
+    for name in originals:
+        match = re.fullmatch(r"Champions_(\d{4})([A-Za-z0-9]*)(_s)?_Sprite\.png", name)
+        if match:
+            dex, code, shiny = match.groups()
+            suffix = {"D": "-Droopy", "S": "-Stretchy"}.get(code) if dex == "0978" and code in ("D", "S") else suffixes.get(code)
+            if suffix is not None:
+                translations[name] = f"Menu_Champs_{dex}{suffix}{'_shiny' if shiny else ''}.png"
+    alternatives = wiki_file_info(ARCHIVE_API, sorted(set(translations.values())), client)
+    result = {names[name]: (None, info["sha1"]) for name, info in originals.items()
+              if info["url"] == names[name] and re.fullmatch(r"[a-f0-9]{40}", info.get("sha1", ""))}
+    for name, other in translations.items():
+        original, alternate = originals[name], alternatives.get(other)
+        if (not alternate or original["url"] != names[name] or original["size"] != alternate["size"]
+                or not re.fullmatch(r"[a-f0-9]{40}", original.get("sha1", "")) or original["sha1"] != alternate["sha1"]):
+            continue
+        url = urlparse(alternate["url"])
+        if (url.scheme == "https" and url.netloc == "archives.bulbagarden.net" and url.path.startswith("/media/upload/")
+                and unquote(url.path.rsplit("/", 1)[-1]) == other):
+            result[names[name]] = (alternate["url"], original["sha1"])
+    return result
+
+
+def archive_sprite(candidate, client, refresh):
+    url, sha1 = candidate
+    if url is None:
+        query = urlencode({"action": "query", "format": "json", "list": "allimages",
+                           "aisha1": sha1, "aiprefix": "Menu Champs", "aiprop": "url|size|sha1"})
+        images = json.loads(client.get(ARCHIVE_API + "?" + query)).get("query", {}).get("allimages", [])
+        for entry in images:
+            parsed = urlparse(entry.get("url", ""))
+            if (entry.get("sha1") == sha1 and entry.get("width") == entry.get("height") == 128
+                    and parsed.scheme == "https" and parsed.netloc == "archives.bulbagarden.net"
+                    and parsed.path.startswith("/media/upload/") and entry.get("name", "").startswith("Menu_Champs_")):
+                url = entry["url"]
+                break
+        if url is None:
+            raise ValueError("未找到与原素材校验值一致的公开备用图标")
+    return client.get(url, immutable=not refresh, png=True, expected_sha1=sha1), url
 
 
 def next_objects(content):
@@ -135,11 +209,13 @@ def parse_opgg(content, minimum=200):
         for props in dictionaries(obj):
             rows = props.get("pokemon")
             if isinstance(rows, list) and rows and isinstance(rows[0], dict) and "stats" in rows[0]:
-                candidates.append(rows)
-    if len(candidates) != 1 or len(candidates[0]) < minimum:
+                candidates.append(props)
+    if len(candidates) != 1 or len(candidates[0]["pokemon"]) < minimum:
         raise ValueError("未取得 OP.GG 完整图鉴数据（页面变化、截断或返回了分页／错误页面）")
+    props = candidates[0]
+    move_keys = props.get("moves", [])
     records, seen = [], set()
-    for raw in candidates[0]:
+    for raw in props["pokemon"]:
         key = raw.get("key")
         if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9.-]+", key) or key in seen:
             raise ValueError(f"重复或非法 OP.GG 身份：{key}")
@@ -157,6 +233,19 @@ def parse_opgg(content, minimum=200):
             raise ValueError(f"非法基础形态关联：{key}")
         if not isinstance(raw.get("regulation"), str) or not raw["regulation"]:
             raise ValueError(f"缺少来源规则标签：{key}")
+        for field in ("moves", "bannedMoves"):
+            if field not in raw:
+                continue  # Static-only historical pages have no learnsets.
+            if not isinstance(raw[field], list):
+                raise ValueError(f"招式池结构异常：{key}/{field}")
+            resolved = []
+            for value in raw[field]:
+                if type(value) is int and isinstance(move_keys, list) and 0 <= value < len(move_keys):
+                    value = move_keys[value]
+                if not isinstance(value, str) or not re.fullmatch(r"[a-z0-9-]+", value):
+                    raise ValueError(f"招式池引用无效：{key}/{field}/{value}")
+                resolved.append(value)
+            raw[field] = resolved
         seen.add(key)
         records.append(raw)
     if any(r.get("base_key") and r["base_key"] not in seen for r in records):

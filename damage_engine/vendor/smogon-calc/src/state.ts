@@ -71,6 +71,7 @@ export namespace State {
     isSaltCured?: boolean;
     isForesight?: boolean;
     isCharge?: boolean;
+    isFireBoost?: boolean;
     isTailwind?: boolean;
     isHelpingHand?: boolean;
     isFlowerGift?: boolean;

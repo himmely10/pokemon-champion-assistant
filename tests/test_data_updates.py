@@ -1,5 +1,6 @@
 """Source contracts and real filesystem failure/recovery cases for catalog updates."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -10,16 +11,64 @@ from champion_assistant.data.catalog import build_catalog
 from champion_assistant.data.sources import HttpCache, OPGG_URL, discover_file_images, parse_opgg, parse_wiki
 from champion_assistant.data.storage import (confined, digest, json_bytes, read_json, resolve_dataset,
                                             save_json, update_lock, validate_bundle)
-from champion_assistant.data.sync import rollback, run_update
+from champion_assistant.data.sync import materialize_images, rollback, run_update
 from champion_assistant.recognition import OpponentRecognizer, PROJECT_ROOT
 
 RESEARCH = PROJECT_ROOT / "docs/research/2026-09-10-opgg"
 ALIASES = read_json(PROJECT_ROOT / "config/source_aliases.json")
 
 
-def html_for(rows):
-    frame = "0:" + json.dumps(["$", "catalog", None, {"pokemon": rows}], ensure_ascii=False) + "\n"
+def page_for(props):
+    frame = "0:" + json.dumps(["$", "catalog", None, props], ensure_ascii=False) + "\n"
     return ('<meta charset="utf-8"><script>self.__next_f.push(' + json.dumps([1, frame], ensure_ascii=False) + ")</script>").encode()
+
+
+def html_for(rows):
+    return page_for({"pokemon": rows})
+
+
+def test_separate_moves_page_and_indexed_learnsets(fixture_data):
+    root, folder, rows, image = fixture_data
+    for row in rows:
+        row.update(moves=[1, 0], bannedMoves=["growl"])
+    (folder / "pokedex.html").write_bytes(page_for({"pokemon": rows, "moves": ["growl", "tackle"]}))
+    move_rows = [
+        [45, "growl", "叫声", "normal", "status", None, 100, 20, "降低攻击。", False, 0,
+         "all-opponents", None, [["attack", -1]], ["sound"]],
+        [33, "tackle", "撞击", "normal", "physical", 40, 100, 20, "攻击对手。", True, 0,
+         "selected-pokemon", ["none", 0, 0, 0, 10, 0, None, None, 0], [], ["contact"]],
+    ]
+    (folder / "moves.html").write_bytes(page_for({"pokemonList": [], "moveRows": move_rows}))
+    run_update(root, "sync", folder, minimum=1, client=OfflineImages(image))
+    bundle = resolve_dataset(root)
+    moves = read_json(bundle / "moves.json")
+    assert moves["tackle"]["meta"]["flinchChance"] == 10
+    assert moves["growl"]["statChanges"] == [{"stat": "attack", "change": -1}]
+    assert not moves["growl"]["isAvailable"]
+    assert read_json(bundle / "source_catalog.json")[0]["moves"] == ["tackle", "growl"]
+    assert (bundle / "_sources/moves.html").read_bytes() == (folder / "moves.html").read_bytes()
+    assert run_update(root, "check", folder, minimum=1, client=OfflineImages(image))["status"] == "up_to_date"
+    rows[0]["moves"] = [-1]
+    (folder / "pokedex.html").write_bytes(page_for({"pokemon": rows, "moves": ["growl", "tackle"]}))
+    with pytest.raises(ValueError, match="招式池引用无效"):
+        run_update(root, "sync", folder, minimum=1, client=OfflineImages(image))
+    assert resolve_dataset(root) == bundle
+
+
+def test_tatsugiri_forms_keep_parent_and_sprite_identity(fixture_data):
+    _, _, sample, _ = fixture_data
+    rows = []
+    for suffix, label, national_id in [("curly", "上弓", 978), ("droopy", "下垂", 10258), ("stretchy", "平挺", 10259)]:
+        base = dict(sample[0], key="tatsugiri-" + suffix, name=f"米立龙 ({label}姿势)", id=national_id)
+        rows.extend([base, dict(base, key="mega-" + base["key"], name="超级" + base["name"],
+                                id=10322 + len(rows) // 2, base_key=base["key"])])
+    records, report = build_catalog({"pokemon": []}, rows, [], ALIASES)
+    assert not report["unmapped"]
+    assert len({r["name"] for r in records}) == 6 and {r["dex_number"] for r in records} == {978}
+    for base, mega, code in zip(records[::2], records[1::2], ["", "D", "S"]):
+        assert base["_expected_sprite"] == f"Champions_0978{code}_Sprite.png"
+        assert mega["_expected_sprite"] == "Champions_0978M_Sprite.png"
+        assert base["mega_form_ids"] == [mega["record_id"]]
 
 
 def test_move_only_update_and_missing_list_preserve_old_bundle(fixture_data):
@@ -189,6 +238,7 @@ def test_download_failure_preserves_active_bundle(fixture_data):
         run_update(root, "sync", folder, refresh_images=True, minimum=1, client=OfflineImages(image, failure=True))
     assert (root / "current.json").read_bytes() == pointer
     validate_bundle(resolve_dataset(root))
+    assert list((root / "_staging").iterdir()) == []
 
 
 def test_mass_removal_is_blocked(fixture_data):
@@ -233,7 +283,7 @@ class Response:
 
     def raise_for_status(self):
         if self.status_code >= 400:
-            raise requests.HTTPError(str(self.status_code))
+            raise requests.HTTPError(str(self.status_code), response=self)
 
 
 class Session:
@@ -243,6 +293,32 @@ class Session:
     def get(self, url, **kwargs):
         self.calls.append(kwargs)
         return self.responses.pop(0)
+
+
+@pytest.mark.parametrize("corrupt", [False, True])
+def test_denied_sprite_uses_only_checksum_matched_archive(fixture_data, tmp_path, corrupt):
+    _, _, _, image = fixture_data
+    sha1 = "0" * 40 if corrupt else hashlib.sha1(image).hexdigest()
+    primary = "https://media.52poke.com/wiki/4/49/Champions_0326_Sprite.png"
+    archive = "https://archives.bulbagarden.net/media/upload/a/a5/Menu_Champs_0326.png"
+    def metadata(url):
+        name = url.rsplit("/", 1)[-1].replace("_", " ")
+        info = {"url": url, "sha1": sha1, "width": 128, "height": 128, "size": len(image)}
+        page = {"title": "File:" + name, "imageinfo": [info]}
+        return Response(200, json_bytes({"query": {"pages": {"1": page}}}))
+
+    client = HttpCache(tmp_path / "cache", Session([Response(403), metadata(primary), metadata(archive), Response(200, image)]))
+    record = {"name": "噗噗猪", "directory": "噗噗猪", "images": {}, "_desired_images": {
+        "normal": {"source_filename": primary.rsplit("/", 1)[-1], "source_url": primary}}}
+    if corrupt:
+        with pytest.raises(ValueError, match="校验值不符"):
+            materialize_images([record], tmp_path, tmp_path / "work", client)
+    else:
+        materialize_images([record], tmp_path, tmp_path / "work", client)
+        asset = record["images"]["normal"]
+        assert asset["download_url"] == archive and asset["source_url"] == primary
+        assert materialize_images([record], tmp_path / "work", tmp_path / "next", client)["image_fetches"] == 0
+        assert record["images"]["normal"]["download_url"] == archive
 
 
 def test_cached_html_is_revalidated_and_changes_are_seen(tmp_path):
