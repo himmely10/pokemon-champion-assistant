@@ -1,0 +1,79 @@
+{
+  "active_bundle": "data-bdb891021b77e4a64ceab7b6",
+  "added": [],
+  "changed": [],
+  "checked_at": "2026-12-05T20:08:48.737507+00:00",
+  "conflicts": [],
+  "download_available": [],
+  "downloads": {
+    "image_fetches": 0,
+    "local_images_reused": 846
+  },
+  "file_library_batches": 1,
+  "has_changes": false,
+  "http": [
+    {
+      "sha256": "a0c8a73b3ce668067bec25bb430daffc3987e970596f24844ffcf42403e8af26",
+      "status": 200,
+      "url": "https://op.gg/zh-cn/pokemon-champions/pokedex"
+    },
+    {
+      "sha256": "7302536c955836a4e4230c2084e94f294907eaaa3c08c0507b305d7991921873",
+      "status": 200,
+      "url": "https://wiki.52poke.com/zh-hans/宝可梦列表（Champions）"
+    },
+    {
+      "sha256": "0c4a4dc4011b933901c64466f8138e61f580dfeb0132c7a135c2295db2539977",
+      "status": 200,
+      "url": "https://wiki.52poke.com/api.php?action=query&format=json&titles=File%3AChampions_0045F_Sprite.png%7CFile%3AChampions_0045F_s_Sprite.png%7CFile%3AChampions_0257F_Sprite.png%7CFile%3AChampions_0257F_s_Sprite.png%7CFile%3AChampions_0398F_Sprite.png%7CFile%3AChampions_0398F_s_Sprite.png&prop=imageinfo&iiprop=url%7Csize"
+    },
+    {
+      "sha256": "5b14844244c9e4cb0f44c0d1b0ce0e947cdaf62e016e1b7427f463f50249d92b",
+      "status": 200,
+      "url": "https://op.gg/zh-cn/pokemon-champions/moves"
+    }
+  ],
+  "image_source_changes": [],
+  "large_removal": false,
+  "missing_source": [
+    "飘浮泡泡（雨水的样子）",
+    "飘浮泡泡（太阳的样子）",
+    "飘浮泡泡（雪云的样子）",
+    "莫鲁贝可（空腹花纹）"
+  ],
+  "move_count": 920,
+  "moves_changed": false,
+  "new_species": [],
+  "note": "来源规则标签不等于当前赛季合法性；未列出的历史条目保留，不自动退签或删除。",
+  "operation": "sync",
+  "pending_assets": [
+    "霸王花（雌性）",
+    "火焰鸡（雌性）",
+    "姆克鹰（雌性）",
+    "颤弦蝾螈（低调的样子）",
+    "怒鹦哥（蓝羽毛）",
+    "怒鹦哥（黄羽毛）",
+    "怒鹦哥（白羽毛）"
+  ],
+  "removed_candidate": [],
+  "requested_battle_format": "double",
+  "schema_migration_required": false,
+  "source_count": 384,
+  "source_is_new_count": 32,
+  "source_mode": "live_revalidated",
+  "source_regulations": [
+    "M-A",
+    "M-B",
+    "M-C",
+    "M-D"
+  ],
+  "source_urls": [
+    "https://op.gg/zh-cn/pokemon-champions/pokedex",
+    "https://wiki.52poke.com/zh-hans/宝可梦列表（Champions）",
+    "https://op.gg/zh-cn/pokemon-champions/moves"
+  ],
+  "source_version": "d472dcdab20644fc8fe087e3378725f34cfe45861a0fd472d584ebdceb9d2c6a",
+  "statistics_included": false,
+  "status": "up_to_date",
+  "unmapped": []
+}

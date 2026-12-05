@@ -2,7 +2,7 @@
 
 本项目是社区辅助工具，与任天堂、The Pokémon Company 或 Game Freak 无隶属关系。
 宝可梦名称、图标与游戏相关素材的权利属于其各自权利人。参考资料来源为
-52Poké、OP.GG 和 PokéChamp DB；来源、抓取时间和校验摘要随公共资料包保留。
+52Poké、Bulbagarden Archives、OP.GG 和 PokéChamp DB。图标记录保留原始来源、备用下载地址（如使用）及校验摘要。
 
 安装版包含 Python（PSF 许可）、Node.js（MIT 及随附第三方许可）、
 PySide6 / Qt（LGPLv3，动态库）、OpenCV（Apache-2.0）、NumPy（BSD）、

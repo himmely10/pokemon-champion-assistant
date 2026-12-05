@@ -177,6 +177,8 @@ def test_wrong_aspect_ratio_is_rejected(recognizer):
 @pytest.mark.parametrize("name,variant,expected", [
     ("超级喷火龙X", "normal", "超级喷火龙X"),
     ("九尾（阿罗拉）", "shiny", "九尾（阿罗拉）"),
+    ("席多蓝恩", "shiny", "席多蓝恩"),
+    ("甲贺忍蛙（牵绊变身）", "normal", "甲贺忍蛙"),
     ("彩粉蝶（花园花纹）", "normal", "彩粉蝶"),
     ("彩粉蝶（冰雪花纹）", "shiny", "彩粉蝶"),
 ])
@@ -192,6 +194,9 @@ def test_other_library_species_and_shifted_icons(recognizer, name, variant, expe
     result = recognizer.match_slot(crop)
     assert result["status"] == "recognized"
     assert result["name"] == expected
+    if name == "甲贺忍蛙（牵绊变身）":
+        assert result["form_status"] == "indistinguishable"
+        assert set(result["form_candidates"]) == {"甲贺忍蛙", "甲贺忍蛙（牵绊变身）"}
     if expected == "彩粉蝶":
         assert result["form_status"] == "not_applicable"
         assert result["form_candidates"] == []

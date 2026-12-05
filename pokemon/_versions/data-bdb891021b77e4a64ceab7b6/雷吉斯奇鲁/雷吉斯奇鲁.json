@@ -1,0 +1,75 @@
+{
+  "aliases": [
+    "雷吉斯奇鲁"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 580,
+  "base_stats": {
+    "attack": 75,
+    "defense": 150,
+    "hp": 80,
+    "special_attack": 75,
+    "special_defense": 150,
+    "speed": 50
+  },
+  "data_ready": true,
+  "dex_number": 379,
+  "directory": "雷吉斯奇鲁",
+  "form_name": null,
+  "images": {
+    "normal": {
+      "bytes": 14721,
+      "download_url": "https://archives.bulbagarden.net/media/upload/5/5a/Menu_Champs_0379.png",
+      "file": "雷吉斯奇鲁.png",
+      "height": 128,
+      "sha256": "5b69dcb16baaa3d028005cdc6adf3f2606adda122d5f3ed282e19333b4c66fc9",
+      "source_filename": "Champions_0379_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/c/c0/Champions_0379_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 16949,
+      "download_url": "https://archives.bulbagarden.net/media/upload/1/17/Menu_Champs_0379_shiny.png",
+      "file": "雷吉斯奇鲁_闪光.png",
+      "height": 128,
+      "sha256": "b075d2fe1f7d44f24fc0d6274c022a0f3a9571952cc02e1ddc8e4eacb16cbfe9",
+      "source_filename": "Champions_0379_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/2/24/Champions_0379_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": null,
+  "name": "雷吉斯奇鲁",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 379,
+  "opgg_key": "registeel",
+  "recognition_ready": true,
+  "record_id": "opgg:registeel",
+  "schema_version": 2,
+  "source_base_key": null,
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "registeel",
+  "species_name": "雷吉斯奇鲁",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/registeel"
+  },
+  "type_names": [
+    "钢"
+  ],
+  "types": [
+    "steel"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/registeel"
+  }
+}

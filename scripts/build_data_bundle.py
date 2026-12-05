@@ -73,7 +73,7 @@ def _static_package(stage, source, facts):
             atomic_bytes(confined(catalog,relative), confined(source,relative).read_bytes())
     build_catalog_database(catalog/'catalog.sqlite', **facts)
     files = {p.relative_to(catalog).as_posix(): digest(p.read_bytes()) for p in sorted(catalog.rglob('*')) if p.is_file()}
-    identifier = 'data-' + digest(json_bytes(files))[:24]
+    identifier = 'data-' + digest(json_bytes({'files': files, 'rule_version': RULE_VERSION}))[:24]
     # Source time, not the wall clock: equal source snapshots produce equal bytes.
     save_json(catalog/'manifest.json', {'schema_version':1,'reference_schema':1,'bundle_id':identifier,
                                      'created_at':index.get('generated_at'), 'rule_version':RULE_VERSION,

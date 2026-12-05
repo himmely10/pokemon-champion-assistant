@@ -1,0 +1,75 @@
+{
+  "aliases": [
+    "变隐龙"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 440,
+  "base_stats": {
+    "attack": 90,
+    "defense": 70,
+    "hp": 60,
+    "special_attack": 60,
+    "special_defense": 120,
+    "speed": 40
+  },
+  "data_ready": true,
+  "dex_number": 352,
+  "directory": "变隐龙",
+  "form_name": null,
+  "images": {
+    "normal": {
+      "bytes": 12470,
+      "download_url": "https://archives.bulbagarden.net/media/upload/a/a8/Menu_Champs_0352.png",
+      "file": "变隐龙.png",
+      "height": 128,
+      "sha256": "9f5170dee78e5bc2514ecae7c6d687c7b7b5ff56321378a291c70dc37b3ff81a",
+      "source_filename": "Champions_0352_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/e/ea/Champions_0352_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 12619,
+      "download_url": "https://archives.bulbagarden.net/media/upload/5/5a/Menu_Champs_0352_shiny.png",
+      "file": "变隐龙_闪光.png",
+      "height": 128,
+      "sha256": "22be7ba350ff53b9797c7a8fea4cfad7e4cc763894a20f58ba63d1d0274fb899",
+      "source_filename": "Champions_0352_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/6/6b/Champions_0352_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": null,
+  "name": "变隐龙",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 352,
+  "opgg_key": "kecleon",
+  "recognition_ready": true,
+  "record_id": "opgg:kecleon",
+  "schema_version": 2,
+  "source_base_key": null,
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "kecleon",
+  "species_name": "变隐龙",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/kecleon"
+  },
+  "type_names": [
+    "一般"
+  ],
+  "types": [
+    "normal"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/kecleon"
+  }
+}

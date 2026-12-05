@@ -62,8 +62,11 @@ def source_fields(raw):
             "source_base_key": raw.get("base_key"), "mega_item": raw.get("item")}
 
 
-def sprite_filename(raw, dex, slug):
+def sprite_filename(raw, dex, slug, aliases):
     """Only established filename conventions; unknown form codes remain pending."""
+    code = aliases.get("sprite_codes", {}).get(raw["key"])
+    if code is not None:
+        return f"Champions_{dex:04d}{code}_Sprite.png"
     if "-mega" in slug:
         code = {"mega": "M", "mega-x": "MX", "mega-y": "MY", "mega-z": "MZ"}.get("mega" + slug.split("-mega", 1)[1])
         if code:
@@ -109,7 +112,7 @@ def build_catalog(previous, source_records, wiki_entries, aliases):
         dex, species = identity
         if not candidates:
             name = simplified_name(raw["name"])
-            if key.startswith("mega-"):
+            if key.startswith("mega-") and "（" not in name:
                 name = "超级" + species + {"-x": "X", "-y": "Y", "-z": "Z"}.get(key[-2:], "")
             for region, label in [("-alola", "阿罗拉"), ("-galar", "伽勒尔"), ("-hisui", "洗翠")]:
                 if slug.endswith(region):
@@ -139,7 +142,7 @@ def build_catalog(previous, source_records, wiki_entries, aliases):
             record["stats_mapping"] = "shared_source_profile" if len(candidates) > 1 else "exact_form"
             record["aliases"] = sorted(set(aliases_old + record["aliases"]))
             normal = record["images"].get("normal", {})
-            filename = normal.get("source_filename") or sprite_filename(raw, dex, slug)
+            filename = normal.get("source_filename") or sprite_filename(raw, dex, slug, aliases)
             record["_expected_sprite"] = filename
             row = wiki_images.get(filename)
             if row and row["dex_number"] == dex:

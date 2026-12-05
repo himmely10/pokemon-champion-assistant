@@ -22,7 +22,14 @@
     "morpeko": ["莫鲁贝可（满腹花纹）"]
   },
   "shared_profile_slugs": ["vivillon", "sinistcha", "florges", "furfrou", "alcremie", "polteageist"],
+  "sprite_codes": {
+    "greninja-battle-bond": "",
+    "tatsugiri-droopy": "D",
+    "tatsugiri-stretchy": "S"
+  },
   "species_roots": {
+    "tatsugiri-droopy": "tatsugiri-curly",
+    "tatsugiri-stretchy": "tatsugiri-curly",
     "toxtricity-low-key": "toxtricity-amped",
     "indeedee-female": "indeedee-male",
     "squawkabilly-blue-plumage": "squawkabilly-green-plumage",

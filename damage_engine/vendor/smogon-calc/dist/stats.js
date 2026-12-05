@@ -88,9 +88,6 @@ exports.Stats = new (class {
     EVToStatEXP(ev) {
         return (ev - 1) * (ev - 1) + 1;
     }
-    StatEXPToEv(statexp) {
-        return Math.floor((Math.sqrt(statexp - 1) + 1) / 4) * 4;
-    }
     DVsToIVs(dvs) {
         const ivs = {};
         let dv;

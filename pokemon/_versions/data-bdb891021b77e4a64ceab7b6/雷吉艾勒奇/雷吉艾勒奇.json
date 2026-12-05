@@ -1,0 +1,75 @@
+{
+  "aliases": [
+    "雷吉艾勒奇"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 580,
+  "base_stats": {
+    "attack": 100,
+    "defense": 50,
+    "hp": 80,
+    "special_attack": 100,
+    "special_defense": 50,
+    "speed": 200
+  },
+  "data_ready": true,
+  "dex_number": 894,
+  "directory": "雷吉艾勒奇",
+  "form_name": null,
+  "images": {
+    "normal": {
+      "bytes": 12803,
+      "download_url": "https://archives.bulbagarden.net/media/upload/a/a7/Menu_Champs_0894.png",
+      "file": "雷吉艾勒奇.png",
+      "height": 128,
+      "sha256": "01ace1cafbd9d42d114a42faa0f62445e92a43ed8c89b7b7a717226ac2c2a211",
+      "source_filename": "Champions_0894_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/5/5c/Champions_0894_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 12788,
+      "download_url": "https://archives.bulbagarden.net/media/upload/f/f9/Menu_Champs_0894_shiny.png",
+      "file": "雷吉艾勒奇_闪光.png",
+      "height": 128,
+      "sha256": "be31287bd4bd37843906ca8ad2fe453a46fa8a82d1efda8d613b6385f41c633a",
+      "source_filename": "Champions_0894_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/8/8a/Champions_0894_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": null,
+  "name": "雷吉艾勒奇",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 894,
+  "opgg_key": "regieleki",
+  "recognition_ready": true,
+  "record_id": "opgg:regieleki",
+  "schema_version": 2,
+  "source_base_key": null,
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "regieleki",
+  "species_name": "雷吉艾勒奇",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/regieleki"
+  },
+  "type_names": [
+    "电"
+  ],
+  "types": [
+    "electric"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/regieleki"
+  }
+}

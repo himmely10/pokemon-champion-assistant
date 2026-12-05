@@ -121,13 +121,15 @@ class UpdateController(QObject):
 
 
 class UpdateDialog(QDialog):
-    def __init__(self, controller, parent=None):
+    def __init__(self, controller, parent=None, *, restart_required=False):
         super().__init__(parent)
         self.controller = controller
+        self.restart_required = restart_required
         self.setWindowTitle('资料更新中心')
         self.resize(760, 440)
         layout = QVBoxLayout(self)
-        intro = QLabel('资料与采用率更新后，下次分析使用新版本。个人队伍不受影响。')
+        intro = QLabel('导入、更新或恢复资料后，请关闭并重新打开工作台以加载资料。'
+                       if restart_required else '资料与采用率更新后，下次分析使用新版本。个人队伍不受影响。')
         intro.setWordWrap(True)
         layout.addWidget(intro)
         self.version = QLabel()
@@ -187,8 +189,13 @@ class UpdateDialog(QDialog):
         layout.addLayout(footer)
         controller.statusChanged.connect(self.status_label.setText)
         controller.busyChanged.connect(self.set_busy)
-        controller.updated.connect(self.refresh)
+        controller.updated.connect(self.on_updated)
         self.refresh()
+
+    def on_updated(self):
+        self.refresh()
+        if self.restart_required:
+            self.status_label.setText('资料已就绪。请关闭并重新打开工作台以加载所选资料。')
 
     def refresh(self):
         from datetime import datetime

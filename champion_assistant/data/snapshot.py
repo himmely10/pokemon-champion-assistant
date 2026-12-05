@@ -13,6 +13,10 @@ from .usage import load_usage_snapshot
 from ..damage import RULE_VERSION
 from ..recognition import DEFAULT_LAYOUT, ALGORITHM_VERSION
 
+# Existing v0.4.2 installations keep their selected catalogue on program upgrade.
+# Calculation results are always keyed by the running engine in _version_token.
+READABLE_RULE_VERSIONS = {RULE_VERSION, 'champions-e7fd7e5-single-target-v1'}
+
 _readers = weakref.WeakValueDictionary()
 _reader_lock = RLock()
 
@@ -54,13 +58,13 @@ def _legacy_descriptor(root):
     usage_path = root / '_usage/current.json'
     return {'schema_version': 1, 'catalog': catalog,
             'usage': read_json(usage_path) if usage_path.exists() else None,
-            'rule_version': RULE_VERSION}
+            'rule_version': read_json(manifest).get('rule_version', RULE_VERSION) if manifest.exists() else RULE_VERSION}
 
 
 def _load_descriptor(root, descriptor, layout_path):
     if descriptor.get('schema_version') != 1:
         raise ValueError('分析资料组合 schema 不受支持；保留上次分析。')
-    if descriptor.get('rule_version') != RULE_VERSION:
+    if descriptor.get('rule_version') not in READABLE_RULE_VERSIONS:
         raise ValueError('资料组合与当前伤害规则版本不兼容；保留上次分析。')
     static_info = descriptor['catalog']
     static = root if static_info['path'] == '.' else confined(root, static_info['path'])
@@ -75,7 +79,7 @@ def _load_descriptor(root, descriptor, layout_path):
         manifest = read_json(manifest_path)
         if manifest.get('bundle_id') != static_info['bundle_id']:
             raise ValueError('组合中的静态资料身份不符。')
-        if manifest.get('rule_version', RULE_VERSION) != RULE_VERSION:
+        if manifest.get('rule_version', descriptor['rule_version']) != descriptor['rule_version']:
             raise ValueError('静态资料与当前规则版本不兼容。')
         if manifest.get('reference_schema', 1) != 1:
             raise ValueError('静态资料 schema 不受支持。')
@@ -161,6 +165,7 @@ def publish_release(root, catalog_id=None, usage_pointer=None, *, layout_path=No
                   if old else deepcopy(legacy))
     if catalog_id is not None:
         static = confined(root, f'_versions/{catalog_id}')
+        descriptor['rule_version'] = read_json(static / 'manifest.json').get('rule_version', RULE_VERSION)
         descriptor['catalog'] = {'path': static.relative_to(root).as_posix(), 'bundle_id': catalog_id,
                                  'manifest_sha256': digest((static / 'manifest.json').read_bytes())}
     if usage_pointer is not None:

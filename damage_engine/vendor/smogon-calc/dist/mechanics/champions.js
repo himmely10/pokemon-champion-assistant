@@ -24,9 +24,13 @@ function calculateChampions(gen, attacker, defender, move, field) {
     (0, util_2.checkRawStatChanges)(defender, field.defenderSide.isPowerTrick, field.isWonderRoom);
     (0, util_2.checkSeedBoost)(attacker, field);
     (0, util_2.checkSeedBoost)(defender, field);
+    (0, util_2.checkEntryBoostAbilities)(attacker, gen);
+    (0, util_2.checkEntryBoostAbilities)(defender, gen);
     (0, util_2.computeFinalStats)(gen, attacker, defender, field, 'def', 'spd', 'spe');
     (0, util_2.checkIntimidate)(gen, attacker, defender);
     (0, util_2.checkIntimidate)(gen, defender, attacker);
+    (0, util_2.checkDownload)(attacker, defender, field.isWonderRoom);
+    (0, util_2.checkDownload)(defender, attacker, field.isWonderRoom);
     if (move.named('Meteor Beam', 'Electro Shot')) {
         attacker.boosts.spa += attacker.hasAbility('Contrary') ? -1 : 1;
         // restrict to +- 6
@@ -195,7 +199,7 @@ function calculateChampions(gen, attacker, defender, move, field) {
     }
     if ((move.hasType('Grass') && defender.hasAbility('Sap Sipper')) ||
         (move.hasType('Fire') && defender.hasAbility('Flash Fire')) ||
-        (move.hasType('Water') && defender.hasAbility('Dry Skin', 'Water Absorb')) ||
+        (move.hasType('Water') && defender.hasAbility('Dry Skin', 'Storm Drain', 'Water Absorb')) ||
         (move.hasType('Electric') &&
             defender.hasAbility('Lightning Rod', 'Motor Drive', 'Volt Absorb')) ||
         (move.hasType('Ground') &&
@@ -416,6 +420,7 @@ function calculateBasePowerChampions(gen, attacker, defender, move, field, hasAt
             desc.attackerItem = attacker.item;
             break;
         case 'Eruption':
+        case 'Dragon Energy':
         case 'Water Spout':
             basePower = Math.max(1, Math.floor((150 * attacker.curHP()) / attacker.maxHP()));
             desc.moveBP = basePower;
@@ -430,6 +435,11 @@ function calculateBasePowerChampions(gen, attacker, defender, move, field, hasAt
         case 'Triple Axel':
             basePower = hit * 20;
             desc.moveBP = move.hits === 2 ? 60 : move.hits === 3 ? 120 : 20;
+            break;
+        case 'Crush Grip':
+            basePower = 100 * Math.floor((defender.curHP() * 4096) / defender.maxHP());
+            basePower = Math.floor(Math.floor((120 * basePower + 2048 - 1) / 4096) / 100) || 1;
+            desc.moveBP = basePower;
             break;
         case 'Hard Press':
             basePower = 100 * Math.floor((defender.curHP() * 4096) / defender.maxHP());
@@ -456,7 +466,7 @@ function calculateBPModsChampions(gen, attacker, defender, move, field, desc, ba
     // (or when it's already a Mega-Evolution)
     if (!resistedKnockOffDamage && defenderItem) {
         const item = gen.items.get((0, util_1.toID)(defenderItem));
-        resistedKnockOffDamage = !!(item.megaStone &&
+        resistedKnockOffDamage = !!((item === null || item === void 0 ? void 0 : item.megaStone) &&
             (item.megaStone[defender.name] || Object.values(item.megaStone).includes(defender.name)));
     }
     // Resist knock off damage if your item was already knocked off
@@ -518,6 +528,11 @@ function calculateBPModsChampions(gen, attacker, defender, move, field, desc, ba
         bpMods.push(6144);
         desc.attackerAbility = attacker.ability;
     }
+    else if (attacker.hasAbility('Toxic Boost') &&
+        attacker.hasStatus('psn', 'tox') && move.category === 'Physical') {
+        bpMods.push(8192);
+        desc.attackerAbility = attacker.ability;
+    }
     if (field.attackerSide.isCharge && move.hasType('Electric')) {
         bpMods.push(8192);
         desc.isCharge = true;
@@ -536,7 +551,7 @@ function calculateBPModsChampions(gen, attacker, defender, move, field, desc, ba
             desc.defenderAbility = defender.ability;
     }
     if ((attacker.hasAbility('Sheer Force') &&
-        (move.secondaries || move.named('Electro Shot')) ||
+        (move.secondaries || move.named('Electro Shot', 'Order Up')) ||
         (attacker.hasAbility('Sand Force') &&
             (field.hasWeather('Sand') || attacker.abilityOn) && move.hasType('Rock', 'Ground', 'Steel')) ||
         (attacker.hasAbility('Analytic') &&
@@ -631,7 +646,11 @@ function calculateAttackChampions(gen, attacker, defender, move, field, desc, is
 }
 function calculateAtModsChampions(gen, attacker, defender, move, field, desc) {
     const atMods = [];
-    if ((attacker.hasAbility('Solar Power') &&
+    if (attacker.hasAbility('Slow Start') && attacker.abilityOn && move.category === 'Physical') {
+        atMods.push(2048);
+        desc.attackerAbility = attacker.ability;
+    }
+    else if ((attacker.hasAbility('Solar Power') &&
         (field.hasWeather('Sun') || attacker.abilityOn) &&
         move.category === 'Special')) {
         atMods.push(6144);
@@ -648,12 +667,17 @@ function calculateAtModsChampions(gen, attacker, defender, move, field, desc) {
         atMods.push(6144);
         desc.attackerAbility = attacker.ability;
     }
-    else if (attacker.hasAbility('Flash Fire') && attacker.abilityOn && move.hasType('Fire')) {
+    else if (field.attackerSide.isFireBoost && move.hasType('Fire')) {
         atMods.push(6144);
-        desc.attackerAbility = 'Flash Fire';
+        desc.isFireBoost = true;
     }
-    else if (attacker.hasAbility('Fire Mane') && move.hasType('Fire')) {
+    else if ((attacker.hasAbility('Dragon\'s Maw') && move.hasType('Dragon')) ||
+        (attacker.hasAbility('Fire Mane') && move.hasType('Fire'))) {
         atMods.push(6144);
+        desc.attackerAbility = attacker.ability;
+    }
+    else if (attacker.hasAbility('Transistor') && move.hasType('Electric')) {
+        atMods.push(5325);
         desc.attackerAbility = attacker.ability;
     }
     else if ((attacker.hasAbility('Water Bubble') && move.hasType('Water')) ||
@@ -677,6 +701,11 @@ function calculateAtModsChampions(gen, attacker, defender, move, field, desc) {
     }
     if (attacker.hasItem('Light Ball') && attacker.name.includes('Pikachu')) {
         atMods.push(8192);
+        desc.attackerItem = attacker.item;
+    }
+    else if ((attacker.hasItem('Choice Band') && move.category === 'Physical') ||
+        (attacker.hasItem('Choice Specs') && move.category === 'Special')) {
+        atMods.push(6144);
         desc.attackerItem = attacker.item;
     }
     return atMods;
@@ -732,6 +761,10 @@ function calculateDfModsChampions(gen, attacker, defender, move, field, desc, is
     else if (defender.hasAbility('Fur Coat') && hitsPhysical) {
         dfMods.push(8192);
         desc.defenderAbility = defender.ability;
+    }
+    if (!hitsPhysical && defender.hasItem('Assault Vest')) {
+        dfMods.push(6144);
+        desc.defenderItem = defender.item;
     }
     return dfMods;
 }

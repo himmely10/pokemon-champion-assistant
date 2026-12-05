@@ -261,39 +261,33 @@ export function checkDownload(source: Pokemon, target: Pokemon, wonderRoomActive
   }
 }
 
-export function checkIntrepidSword(source: Pokemon, gen: Generation) {
-  if (source.hasAbility('Intrepid Sword') && (gen.num === 8 || source.abilityOn)) {
-    source.boosts.atk = Math.min(6, source.boosts.atk + 1);
-  }
-}
-
-export function checkDauntlessShield(source: Pokemon, gen: Generation) {
-  if (source.hasAbility('Dauntless Shield') && (gen.num === 8 || source.abilityOn)) {
-    source.boosts.def = Math.min(6, source.boosts.def + 1);
-  }
-}
-
 export function checkWindRider(source: Pokemon, attackingSide: Side) {
   if (source.hasAbility('Wind Rider') && attackingSide.isTailwind) {
     source.boosts.atk = Math.min(6, source.boosts.atk + 1);
   }
 }
 
-export function checkEmbody(source: Pokemon, gen: Generation) {
-  if (gen.num < 9) return;
-  switch (source.ability) {
-  case 'Embody Aspect (Cornerstone)':
-    source.boosts.def = Math.min(6, source.boosts.def + 1);
-    break;
-  case 'Embody Aspect (Hearthflame)':
+export function checkEntryBoostAbilities(source: Pokemon, gen: Generation) {
+  if (source.hasAbility('Intrepid Sword') && (gen.num === 8 || source.abilityOn)) {
     source.boosts.atk = Math.min(6, source.boosts.atk + 1);
-    break;
-  case 'Embody Aspect (Teal)':
+  } else if (source.hasAbility('Dauntless Shield') && (gen.num === 8 || source.abilityOn)) {
+    source.boosts.def = Math.min(6, source.boosts.def + 1);
+  } else if (source.hasAbility('Embody Aspect (Teal)') && source.named('Ogerpon-Teal-Tera')) {
     source.boosts.spe = Math.min(6, source.boosts.spe + 1);
-    break;
-  case 'Embody Aspect (Wellspring)':
+  } else if (
+    source.hasAbility('Embody Aspect (Hearthflame)') && source.named('Ogerpon-Hearthflame-Tera')
+  ) {
+    source.boosts.atk = Math.min(6, source.boosts.atk + 1);
+  } else if (
+    source.hasAbility('Embody Aspect (Wellspring)') && source.named('Ogerpon-Wellspring-Tera')
+  ) {
     source.boosts.spd = Math.min(6, source.boosts.spd + 1);
-    break;
+  } else if (
+    source.hasAbility('Embody Aspect (Cornerstone)') && source.named('Ogerpon-Cornerstone-Tera')
+  ) {
+    source.boosts.def = Math.min(6, source.boosts.def + 1);
+  } else if (source.hasAbility('Special Order')) {
+    source.boosts.spa = Math.min(6, source.boosts.spa + 1);
   }
 }
 
@@ -664,22 +658,27 @@ export function getStatDescriptionText(
 ): string {
   const initialStat: StatID = stat;
   if (wonderRoomActive) {
-    if (stat === 'def') { stat = 'spd'; } else if (stat === 'spd') { stat = 'def'; }
+    if (stat === 'def') {
+      stat = 'spd';
+    } else if (stat === 'spd') {
+      stat = 'def';
+    }
   }
   if (powerTrickActive) {
-    if (stat === 'atk') { stat = 'def'; } else if (stat === 'def') { stat = 'atk'; }
+    if (stat === 'atk') {
+      stat = 'def';
+    } else if (stat === 'def') {
+      stat = 'atk';
+    }
   }
   //  decoding what checkRawStatChanges does
   const nature = gen.natures.get(toID(pokemon.nature))!;
   let desc = pokemon.evs[stat] +
-    (stat === 'hp' || nature.plus === nature.minus ? ''
-    : nature.plus === stat ? '+'
-    : nature.minus === stat ? '-'
-    : '') + ' ' +
-     Stats.displayStat(initialStat);
-  if (stat !== initialStat) {
-    desc = desc + ' (' + Stats.displayStat(stat) + ')';
-  }
+    (stat === 'hp' || nature.plus === nature.minus ? ' '
+    : nature.plus === stat ? '+ '
+    : nature.minus === stat ? '- '
+    : ' ') + Stats.displayStat(initialStat);
+  if (stat !== initialStat) desc += ' (' + Stats.displayStat(stat) + ')';
   const iv = pokemon.ivs[stat];
   if (iv !== 31) desc += ` ${iv} IVs`;
   return desc;

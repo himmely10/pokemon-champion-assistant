@@ -170,6 +170,7 @@ class WebServices:
                 "name": "Champion Lab", "version": __version__,
                 "dataset_id": self.catalog.bundle_id,
                 "pokemon_forms": len(self.catalog.records),
+                "source_regulations": self.catalog.index.get("source_regulations", []),
                 "recognition_algorithm": ALGORITHM_VERSION, "api": "local",
             },
             "settings": self.public_settings(),

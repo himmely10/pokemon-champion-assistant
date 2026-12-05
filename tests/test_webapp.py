@@ -39,6 +39,7 @@ def test_bootstrap_and_reference_use_real_catalog(services):
     result = services.bootstrap()
     assert result["app"]["api"] == "local"
     assert result["app"]["pokemon_forms"] == len(services.catalog.records)
+    assert result["app"]["source_regulations"] == services.catalog.index["source_regulations"]
     assert len(result["featured"]) == 12
     pokemon = result["featured"][0]
     detail = services.pokemon_detail(pokemon["id"])

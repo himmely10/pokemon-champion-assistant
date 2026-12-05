@@ -76,6 +76,22 @@ def test_atomic_combination_ignores_component_pointer_races_and_rolls_back(relea
     assert manager.candidate().token == old.token
 
 
+def test_program_upgrade_opens_previous_rules_and_can_restore_them(releases):
+    from champion_assistant.damage import RULE_VERSION
+    root, bundles, usage = releases
+    previous_rule = 'champions-e7fd7e5-single-target-v1'
+    manifest = bundles[0] / 'manifest.json'
+    save_json(manifest, {**read_json(manifest), 'rule_version': previous_rule})
+    pointer = root / 'current.json'
+    save_json(pointer, {**read_json(pointer), 'manifest_sha256': digest(manifest.read_bytes())})
+    old = publish_release(root, bundles[0].name, usage[0])
+    assert SnapshotManager(root).initial().descriptor['rule_version'] == previous_rule
+    publish_release(root, bundles[1].name, usage[1])
+    assert SnapshotManager(root).initial().descriptor['rule_version'] == RULE_VERSION
+    assert rollback_release(root)['release_id'] == old['release_id']
+    assert SnapshotManager(root).initial().catalog.bundle_id == bundles[0].name
+
+
 @pytest.mark.parametrize('defect', ['hash', 'schema', 'rule', 'missing', 'usage'])
 def test_bad_candidate_keeps_pointer_and_old_reader(releases, defect):
     root, bundles, usage = releases
@@ -133,6 +149,35 @@ def test_same_version_reuses_validation_but_has_independent_lease(releases, monk
     second = manager.candidate()
     assert second is not first and second.catalog is first.catalog
     assert second.token == first.token
+
+
+@pytest.mark.parametrize("winerror,failures,expected_attempts", [(5, 1, 2), (32, 2, 3), (5, 10, 5), (19, 1, 1)])
+def test_bundle_final_rename_handles_windows_locks(releases, monkeypatch, winerror, failures, expected_attempts):
+    from pathlib import Path
+    root, bundles, _ = releases
+    index = {**read_json(bundles[0] / 'index.json'), 'generated_at': 'new'}
+    original_pointer = (root / 'current.json').read_bytes()
+    rename = Path.rename
+    attempts = []
+
+    def locked_rename(stage, target):
+        attempts.append(target)
+        if len(attempts) <= failures:
+            error = PermissionError('simulated Windows directory lock')
+            error.winerror = winerror
+            raise error
+        return rename(stage, target)
+
+    monkeypatch.setattr(Path, 'rename', locked_rename)
+    if expected_attempts <= failures:
+        with pytest.raises(PermissionError):
+            make_bundle(root, index, root, {'groups': []})
+        assert not attempts[-1].exists()
+    else:
+        result = make_bundle(root, index, root, {'groups': []})
+        assert read_json(result / 'index.json') == index
+    assert len(attempts) == expected_attempts
+    assert (root / 'current.json').read_bytes() == original_pointer
 
 
 def test_last_reader_releases_old_version_lease(releases):

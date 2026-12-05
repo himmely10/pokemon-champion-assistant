@@ -6,6 +6,8 @@ import json
 import os
 import re
 import shutil
+import tempfile
+import time
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -35,15 +37,16 @@ def digest(content):
 def atomic_bytes(path, content):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_name(path.name + "." + uuid.uuid4().hex + ".tmp")
+    # Keep the staging name short in nested Windows installation directories.
+    fd, temp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
     try:
-        with temp.open("xb") as stream:
+        with os.fdopen(fd, "wb") as stream:
             stream.write(content)
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temp, path)
     finally:
-        temp.unlink(missing_ok=True)
+        Path(temp).unlink(missing_ok=True)
 
 
 def save_json(path, value):
@@ -238,7 +241,16 @@ def make_bundle(root, index, assets_root, identity_policy, extra_files=None, *, 
     else:
         if not stage.resolve().is_relative_to(Path(root).resolve()) or not target.resolve().is_relative_to(Path(root).resolve()):
             raise ValueError("资料包目标越界")
-        stage.rename(target)
+        # Windows may briefly deny a directory rename while another process
+        # holds a newly written file. Keep the validated stage intact on retry.
+        for attempt in range(5):
+            try:
+                stage.rename(target)
+                break
+            except PermissionError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32) or attempt == 4:
+                    raise
+                time.sleep(0.05 * 2**attempt)
     return target
 
 

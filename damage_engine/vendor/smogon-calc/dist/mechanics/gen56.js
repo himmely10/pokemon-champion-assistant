@@ -275,7 +275,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
                 // Adaptability does not change between hits of a multihit, only between turns
                 stabMod = (0, util_2.getStabMod)(attacker, move, desc);
             }
-            const newBasePower = calculateBasePowerBWXY(gen, attacker, defender, move, field, hasAteAbilityTypeChange, desc);
+            const newBasePower = calculateBasePowerBWXY(gen, attacker, defender, move, field, hasAteAbilityTypeChange, desc, times + 1);
             const newBaseDamage = (0, util_2.getBaseDamage)(attacker.level, newBasePower, newAtk, newDef);
             const newFinalMods = calculateFinalModsBWXY(gen, attacker, defender, move, field, desc, isCritical, typeEffectiveness, times);
             const newFinalMod = (0, util_2.chainMods)(newFinalMods, 41, 131072);
@@ -447,7 +447,7 @@ function calculateBPModsBWXY(gen, attacker, defender, move, field, desc, basePow
     // (or when it's already a Mega-Evolution)
     if (!resistedKnockOffDamage && defenderItem) {
         const item = gen.items.get((0, util_1.toID)(defenderItem));
-        resistedKnockOffDamage = !!(item.megaStone &&
+        resistedKnockOffDamage = !!((item === null || item === void 0 ? void 0 : item.megaStone) &&
             (item.megaStone[defender.name] || Object.values(item.megaStone).includes(defender.name)));
     }
     // Resist knock off damage if your item was already knocked off

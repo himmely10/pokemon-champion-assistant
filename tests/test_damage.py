@@ -170,9 +170,44 @@ def test_special_move_guards_and_fixed_damage(service):
     jobs[0]['move']='seismic-toss'
     r=service.execute(jobs[:1])[0]
     assert r['status']=='ok' and r['minimum']==r['maximum']==50
-    # Choice Band is absent from the pinned Champions item roster; never ignore it.
-    jobs[0]['attacker']['options']['item']='Choice Band'
+    jobs[0]['attacker']['options']['item']='Unrecognized Item'
     assert service.execute(jobs[:1])[0]['status']=='unavailable'
+
+
+def test_md_choice_band_boosts_physical_attack(service):
+    _,_,jobs=pair(service)
+    jobs[0]['attacker']['options']['item']='Choice Band'
+    r=service.execute(jobs[:1])[0]
+    assert (r['minimum'],r['maximum'])==(152,182)
+
+
+def test_md_slow_start_only_reduces_physical_damage(service):
+    _,_,jobs=pair(service)
+    job=jobs[0]
+    species=service.lookups['species']['regigigas']
+    job['attacker'].update(name=species['name'], baseStats=species['baseStats'], types=species['types'])
+    job['attacker']['options']['ability']='Slow Start'
+    for move in ['earthquake','earth-power']:
+        job['move']=move
+        job['attacker']['options']['abilityOn']=False
+        inactive=service.execute([job])[0]['maximum']
+        job['attacker']['options']['abilityOn']=True
+        active=service.execute([job])[0]['maximum']
+        if move=='earthquake':
+            assert active<inactive
+        else:
+            assert active==inactive
+
+
+@pytest.mark.parametrize(('key','name'), [
+    ('greninja-battle-bond','Greninja-Bond'),
+    ('mega-heatran','Heatran-Mega'),
+    ('mega-tatsugiri-curly','Tatsugiri-Curly-Mega'),
+    ('mega-tatsugiri-droopy','Tatsugiri-Droopy-Mega'),
+    ('mega-tatsugiri-stretchy','Tatsugiri-Stretchy-Mega'),
+])
+def test_md_battle_form_mapping(service,key,name):
+    assert service.species({'opgg_key':key})==name
 
 
 def test_support_effects_aurora_mapping_and_no_screen_stacking(service):

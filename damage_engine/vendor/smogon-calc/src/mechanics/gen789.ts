@@ -17,13 +17,11 @@ import {Result} from '../result';
 import {
   chainMods,
   checkAirLock,
-  checkDauntlessShield,
   checkDownload,
-  checkEmbody,
+  checkEntryBoostAbilities,
   checkForecast,
   checkInfiltrator,
   checkIntimidate,
-  checkIntrepidSword,
   checkItem,
   checkMultihitBoost,
   checkSeedBoost,
@@ -70,10 +68,8 @@ export function calculateSMSSSV(
   checkRawStatChanges(defender, field.defenderSide.isPowerTrick, field.isWonderRoom);
   checkSeedBoost(attacker, field);
   checkSeedBoost(defender, field);
-  checkDauntlessShield(attacker, gen);
-  checkDauntlessShield(defender, gen);
-  checkEmbody(attacker, gen);
-  checkEmbody(defender, gen);
+  checkEntryBoostAbilities(attacker, gen);
+  checkEntryBoostAbilities(defender, gen);
 
   computeFinalStats(gen, attacker, defender, field, 'def', 'spd', 'spe');
 
@@ -81,9 +77,6 @@ export function calculateSMSSSV(
   checkIntimidate(gen, defender, attacker);
   checkDownload(attacker, defender, field.isWonderRoom);
   checkDownload(defender, attacker, field.isWonderRoom);
-  checkIntrepidSword(attacker, gen);
-  checkIntrepidSword(defender, gen);
-
   checkWindRider(attacker, field.attackerSide);
   checkWindRider(defender, field.defenderSide);
 
@@ -141,8 +134,10 @@ export function calculateSMSSSV(
     move.flags.contact = 1;
   }
 
-  const breaksProtect = move.breaksProtect || move.isZ || attacker.isDynamaxed ||
-  (attacker.hasAbility('Unseen Fist', 'Piercing Drill') && move.flags.contact);
+  const breaksProtect = !defender.isDynamaxed &&
+  (move.breaksProtect || move.isZ || attacker.isDynamaxed ||
+  (attacker.hasAbility('Unseen Fist', 'Piercing Drill') && move.flags.contact)) ||
+  move.name === 'G-Max One Blow' || move.name === 'G-Max Rapid Flow';
 
   if (field.defenderSide.isProtected && !breaksProtect) {
     desc.isProtected = true;
@@ -651,12 +646,14 @@ export function calculateSMSSSV(
   );
 
   let protect = false;
-  if (field.defenderSide.isProtected &&
-    (attacker.isDynamaxed ||
-      attacker.hasAbility('Unseen Fist', 'Piercing Drill') ||
-      (move.isZ && attacker.item && attacker.item.includes(' Z')))) {
-    protect = true;
-    desc.isProtected = true;
+  if (field.defenderSide.isProtected) {
+    if (attacker.isDynamaxed &&
+    !(move.name === 'G-Max One Blow' || move.name === 'G-Max Rapid Flow') ||
+    !attacker.isDynamaxed && (attacker.hasAbility('Unseen Fist', 'Piercing Drill') ||
+    (move.isZ && attacker.item && attacker.item.includes(' Z')))) {
+      protect = true;
+      desc.isProtected = true;
+    }
   }
 
   const finalMod = chainMods(finalMods, 41, 131072);
@@ -1072,8 +1069,8 @@ export function calculateBPModsSMSSSV(
   // The last case only applies when the Pokemon has the Mega Stone that matches its species
   // (or when it's already a Mega-Evolution)
   if (!resistedKnockOffDamage && defenderItem) {
-    const item = gen.items.get(toID(defenderItem))!;
-    resistedKnockOffDamage = !!(item.megaStone &&
+    const item = gen.items.get(toID(defenderItem));
+    resistedKnockOffDamage = !!(item?.megaStone &&
       (item.megaStone[defender.name] || Object.values(item.megaStone).includes(defender.name)));
   }
 
@@ -1642,8 +1639,9 @@ export function calculateDfModsSMSSSV(
   }
 
   if ((defender.hasItem('Eviolite') &&
-      (defender.name === 'Dipplin' || gen.species.get(toID(defender.name))?.nfe)) ||
-      (!hitsPhysical && defender.hasItem('Assault Vest'))) {
+    gen.species.get(toID(defender.name))?.nfe) ||
+    (!hitsPhysical && defender.hasItem('Assault Vest'))
+  ) {
     dfMods.push(6144);
     desc.defenderItem = defender.item;
   } else if (

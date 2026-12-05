@@ -1,0 +1,77 @@
+{
+  "aliases": [
+    "超级拉帝欧斯"
+  ],
+  "availability": "source_listed_unverified_rules",
+  "base_stat_total": 700,
+  "base_stats": {
+    "attack": 130,
+    "defense": 100,
+    "hp": 80,
+    "special_attack": 160,
+    "special_defense": 120,
+    "speed": 110
+  },
+  "data_ready": true,
+  "dex_number": 381,
+  "directory": "超级拉帝欧斯",
+  "form_name": "超级拉帝欧斯",
+  "images": {
+    "normal": {
+      "bytes": 9591,
+      "download_url": "https://archives.bulbagarden.net/media/upload/e/e7/Menu_Champs_0381-Mega.png",
+      "file": "超级拉帝欧斯.png",
+      "height": 128,
+      "sha256": "530e6c39e6b41739f86d8e6bf1c5f7b4300ff967ce92bdcb07b0478a3ddec000",
+      "source_filename": "Champions_0381M_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/8/80/Champions_0381M_Sprite.png",
+      "width": 128
+    },
+    "shiny": {
+      "bytes": 9432,
+      "download_url": "https://archives.bulbagarden.net/media/upload/3/35/Menu_Champs_0381-Mega_shiny.png",
+      "file": "超级拉帝欧斯_闪光.png",
+      "height": 128,
+      "sha256": "9c4ed5691dfe2a676598b2328470426963813b00e655f727890529669708449f",
+      "source_filename": "Champions_0381M_s_Sprite.png",
+      "source_url": "https://media.52poke.com/wiki/6/6f/Champions_0381M_s_Sprite.png",
+      "width": 128
+    }
+  },
+  "mega_form_ids": [],
+  "mega_item": "latiosite",
+  "name": "超级拉帝欧斯",
+  "name_source": "opgg_zh_cn",
+  "opgg_id": 10063,
+  "opgg_key": "mega-latios",
+  "recognition_ready": true,
+  "record_id": "opgg:mega-latios",
+  "schema_version": 2,
+  "source_base_key": "latios",
+  "source_is_new": true,
+  "source_presence": "present",
+  "source_regulation": "M-D",
+  "source_slug": "latios-mega",
+  "species_name": "拉帝欧斯",
+  "stats_mapping": "exact_form",
+  "stats_source": {
+    "field": "pokemon.stats",
+    "provider": "opgg",
+    "raw_path": "_sources/opgg.html",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/mega-latios"
+  },
+  "type_names": [
+    "龙",
+    "超能力"
+  ],
+  "types": [
+    "dragon",
+    "psychic"
+  ],
+  "types_ready": true,
+  "types_source": {
+    "field": "pokemon.types",
+    "provider": "opgg",
+    "url": "https://op.gg/zh-cn/pokemon-champions/pokedex/mega-latios"
+  }
+}

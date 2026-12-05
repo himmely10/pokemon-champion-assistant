@@ -1,4 +1,7 @@
 {
-  "file": "snapshots/usage-466d2c326b024d6a30d314cb.json",
-  "sha256": "466d2c326b024d6a30d314cbfe03221bfb4cb0f1289b9e1965ac466607adfa31"
+  "database_file": "snapshots/usage-9f5ed71b02394684049ddb50/usage.sqlite",
+  "database_sha256": "bbb0645181a5a75c8226e5fd60a08d1eae39f1f0174001d4dd4a56e1d0d242f9",
+  "file": "snapshots/usage-9f5ed71b02394684049ddb50.json",
+  "reference_schema": 1,
+  "sha256": "9f5ed71b02394684049ddb50558afa16f53988ff6839d4554b4ef08073748694"
 }

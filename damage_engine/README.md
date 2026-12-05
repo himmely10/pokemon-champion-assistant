@@ -4,15 +4,17 @@ Python 通过 `bridge.cjs` 的 JSON stdin/stdout 调用 Node.js；无网络调�
 
 ## 来源和固定版本
 
-- 上游：[smogon/damage-calc](https://github.com/smogon/damage-calc/tree/e7fd7e59f3eef7ea42fba3c8b83261cb4a14109d/calc)
-- 提交：`e7fd7e59f3eef7ea42fba3c8b83261cb4a14109d`
+- 上游：[smogon/damage-calc](https://github.com/smogon/damage-calc/tree/e47f4745ce51d1c562af977101a4841cdecf9479/calc)
+- 提交：`e47f4745ce51d1c562af977101a4841cdecf9479`
 - MIT 授权，完整许可见 `vendor/smogon-calc/LICENSE`，来源记录见 `PROVENANCE.json`。
-- 采用源码中的 Champions generation 0。npm 的 0.11.0 发行包没有本次使用的 Champions 规则，不能直接替换。
+- 采用源码中的 M-D Champions generation 0。npm 的 0.11.0 发行包没有本次使用的 Champions 规则，不能直接替换。
 - 桥接使用官方 `adaptable` 入口与显式 `Generations.get(0)`，绕开浏览器兼容入口对导出变量的重绑定。
 
 ## 本地补丁
 
 `state.ts`、`field.ts` 增加并克隆 `isSingleTarget`；`mechanics/champions.ts` 的两个群攻判断读取此字段。它只关闭群攻减伤，保留 `gameType: Doubles` 以维持双打的墙修正。不要将场地改成 Singles 来模拟只有一个有效目标。
+
+本地补丁还保留了显式触发特性的速度与伤害修正，以及优先度判定时机。
 
 桥接针对扫墓根据显式倒下同伴数覆盖威力，并拦截缺输入／未核验特殊招式、多段招式、未知道具／特性／性格以及不一致的属性／种族值。变化招式由本地资料明确路由为无直接伤害。
 
